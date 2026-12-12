@@ -69,7 +69,31 @@
                             </div>
                             <div class="mb-4">
                                 <label class="form-label fw-bold">Địa chỉ</label>
-                                <input type="text" name="DiaChi" class="form-control" value="@Model.DiaChi" placeholder="Nhập địa chỉ" />
+                                <div class="row g-2 mb-2">
+                                    <div class="col-md-6">
+                                        <select id="tkTinh" class="form-select">
+                                            <option value="">-- Chọn Tỉnh / Thành phố --</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <select id="tkXa" class="form-select" disabled>
+                                            <option value="">-- Chọn Phường / Xã --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <input type="text" id="tkDiaChiChiTiet" class="form-control" value="@Model.DiaChi" placeholder="Số nhà, tên đường..." />
+                                <input type="hidden" id="tkDiaChiFull" name="DiaChi" value="@Model.DiaChi" />
+                                <script src="/js/user/diachi.js"></script>
+                                <script>
+                                    document.addEventListener('DOMContentLoaded', function () {
+                                        initDiaChiSelector({
+                                            tinhSelectId: 'tkTinh',
+                                            xaSelectId: 'tkXa',
+                                            chiTietInputId: 'tkDiaChiChiTiet',
+                                            hiddenDiaChiId: 'tkDiaChiFull'
+                                        });
+                                    });
+                                </script>
                             </div>
                             <button type="submit" class="btn-primary-custom">Lưu thay đổi</button>
                         </form>

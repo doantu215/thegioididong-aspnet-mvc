@@ -81,7 +81,31 @@ string FormatGia(decimal gia) => gia.ToString("N0").Replace(",", ".");
                 </div>
                 <div class="form-group">
                     <label>Địa chỉ <span>*</span></label>
-                    <input type="text" name="diaChi" class="form-control" value="@(ViewBag.DiaChi ?? user?.DiaChi)" placeholder="Địa chỉ giao hàng" required />
+                    <div class="row g-2 mb-2">
+                        <div class="col-md-6">
+                            <select id="ttTinh" class="form-select">
+                                <option value="">-- Chọn Tỉnh / Thành phố --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <select id="ttXa" class="form-select" disabled>
+                                <option value="">-- Chọn Phường / Xã --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <input type="text" id="ttDiaChiChiTiet" class="form-control mb-2" value="@(ViewBag.DiaChi ?? user?.DiaChi)" placeholder="Số nhà, tên đường (hoặc giữ nguyên địa chỉ cũ)" />
+                    <input type="hidden" id="ttDiaChiFull" name="diaChi" value="@(ViewBag.DiaChi ?? user?.DiaChi)" required />
+                    <script src="/js/user/diachi.js"></script>
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function () {
+                            initDiaChiSelector({
+                                tinhSelectId: 'ttTinh',
+                                xaSelectId: 'ttXa',
+                                chiTietInputId: 'ttDiaChiChiTiet',
+                                hiddenDiaChiId: 'ttDiaChiFull'
+                            });
+                        });
+                    </script>
                 </div>
                 <div class="form-group">
                     <label>Ghi chú</label>
