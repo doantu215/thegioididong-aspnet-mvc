@@ -72,3 +72,43 @@ function registerPollingRefresh(callback, intervalMs = 5000) {
     timerId = setTimeout(run, intervalMs);
     return () => clearTimeout(timerId);
 }
+
+async function nenAnh(file) {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 1200 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', 0.8));
+    if (!blob || blob.size >= file.size) return file;
+    return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.webp', { type: 'image/webp' });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('form').forEach(form => {
+        let ready = false;
+        form.addEventListener('submit', async function (e) {
+            if (ready) return;
+            const inputs = [...form.querySelectorAll('input[type="file"]')].filter(i => i.files.length);
+            if (!inputs.length) return;
+            e.preventDefault();
+            try {
+                for (const input of inputs) {
+                    const dt = new DataTransfer();
+                    for (const file of input.files) {
+                        dt.items.add(file.type.startsWith('image/') ? await nenAnh(file) : file);
+                    }
+                    input.files = dt.files;
+                }
+                ready = true;
+                form.requestSubmit(e.submitter || undefined);
+            } catch (error) {
+                alert('Không thể xử lý ảnh. Vui lòng chọn lại ảnh.');
+            } finally {
+                ready = false;
+            }
+        });
+    });
+});
