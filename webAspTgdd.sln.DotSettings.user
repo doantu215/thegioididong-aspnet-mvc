@@ -1,0 +1,28 @@
+﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AAssert_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003FLibrary_003FApplication_0020Support_003FJetBrains_003FRider2025_002E2_003Fresharper_002Dhost_003FSourcesCache_003Fcbd51ded3de5a42d033a566294ae8a738f26b5d64a542e44282caacad314f_003FAssert_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
+	
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=a1379b4c_002Df9f6_002D4427_002Daea3_002Da0e7533ef3f9/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="All tests from Test_KhachHangAdmin.cs" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;ProjectFile&gt;8CA02D6D-CD61-4C52-9374-DF5C49EF354A/d:admin/d:khachhang/f:Test_KhachHangAdmin.cs&lt;/ProjectFile&gt;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=a4b10eef_002D94b3_002D4b62_002Dbfde_002D9947a518716d/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from Test_KhachHangAdmin.cs #2" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;Or&gt;
+    &lt;ProjectFile&gt;8CA02D6D-CD61-4C52-9374-DF5C49EF354A/d:admin/d:khachhang/f:Test_KhachHangAdmin.cs&lt;/ProjectFile&gt;
+    &lt;ProjectFile&gt;8CA02D6D-CD61-4C52-9374-DF5C49EF354A/d:user/d:taikhoan/f:Test_CapNhatThongTin.cs&lt;/ProjectFile&gt;
+  &lt;/Or&gt;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=d576f55f_002D34b6_002D44a1_002Daa7a_002Dfd0552b27c16/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="All tests from Test_KhachHangAdmin.cs #3" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;ProjectFile&gt;8CA02D6D-CD61-4C52-9374-DF5C49EF354A/d:admin/d:khachhang/f:Test_KhachHangAdmin.cs&lt;/ProjectFile&gt;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=f2fdb918_002Df345_002D4acf_002Da455_002D5f6a1cb16ac6/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from Test_ThanhToanUser.cs" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;ProjectFile&gt;8CA02D6D-CD61-4C52-9374-DF5C49EF354A/d:user/d:donhang/f:Test_ThanhToanUser.cs&lt;/ProjectFile&gt;
+&lt;/SessionState&gt;</s:String>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	</wpf:ResourceDictionary>

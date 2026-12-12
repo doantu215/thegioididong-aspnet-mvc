@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "webAspTgdd", "webAspTgdd\webAspTgdd.csproj", "{7D0F1CB6-9C77-4C68-AE53-DFA4CEE3C621}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "unitTestAspTGdd", "unitTestAspTGdd\unitTestAspTGdd.csproj", "{8CA02D6D-CD61-4C52-9374-DF5C49EF354A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7D0F1CB6-9C77-4C68-AE53-DFA4CEE3C621}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7D0F1CB6-9C77-4C68-AE53-DFA4CEE3C621}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7D0F1CB6-9C77-4C68-AE53-DFA4CEE3C621}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7D0F1CB6-9C77-4C68-AE53-DFA4CEE3C621}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8CA02D6D-CD61-4C52-9374-DF5C49EF354A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8CA02D6D-CD61-4C52-9374-DF5C49EF354A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8CA02D6D-CD61-4C52-9374-DF5C49EF354A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8CA02D6D-CD61-4C52-9374-DF5C49EF354A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

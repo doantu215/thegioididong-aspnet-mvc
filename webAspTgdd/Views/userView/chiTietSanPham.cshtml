@@ -1,0 +1,155 @@
+@model webAspTgdd.Models.sanpham.sanPhamModel
+
+@{
+ViewData["Title"] = Model?.TenSanPham ?? "Chi tiết sản phẩm";
+Layout = "~/Views/userView/layout/layoutusser.cshtml";
+var sanPhamCungNhom = ViewBag.SanPhamCungNhom as List<webAspTgdd.Models.sanpham.sanPhamModel> ?? new List<webAspTgdd.Models.sanpham.sanPhamModel>();
+Func<decimal, string> FormatGia = (gia) => gia.ToString("N0").Replace(",", ".");
+}
+
+<style>
+    .product-image { background: #fff; border-radius: 16px; padding: 20px; display: flex; align-items: center; justify-content: center; height: 380px; overflow: hidden; cursor: zoom-in; }
+    .product-image img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.4s ease; }
+    .product-image:hover img { transform: scale(1.3); }
+    .product-info-box { display: flex; flex-direction: column; height: 100%; padding: 8px 0 8px 20px; }
+    .product-badges { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .badge-nhom { display: inline-block; background: #e3f2fd; color: #288ad6; padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: 700; }
+    .badge-hot { background: #e74c3c; color: #fff; padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: 700; display: inline-block; }
+    .product-title { font-size: 28px; font-weight: 900; color: #1a1a1a; line-height: 1.35; margin-bottom: 20px; }
+    .price-current { font-size: 34px; font-weight: 900; color: #e74c3c; letter-spacing: -1px; margin-bottom: 22px; }
+    .stock-text { font-size: 17px; font-weight: 700; color: #27ae60; margin-bottom: 22px; }
+    .stock-text.low { color: #f39c12; }
+    .stock-text.out { color: #dc3545; }
+    .quantity-section { margin-bottom: 24px; }
+    .quantity-section label { font-weight: 600; font-size: 14px; color: #333; display: block; margin-bottom: 10px; }
+    .quantity-row { display: flex; align-items: center; gap: 12px; }
+    .qty-btn { width: 36px; height: 36px; border: 2px solid #288ad6; background: #fff; color: #288ad6; cursor: pointer; font-size: 16px; font-weight: 700; border-radius: 50%; line-height: 1; display: flex; align-items: center; justify-content: center; }
+    .qty-input { width: 60px; height: 36px; text-align: center; border: 2px solid #e0e0e0; border-radius: 20px; font-size: 15px; font-weight: 700; outline: none; }
+    .qty-input:focus { border-color: #288ad6; }
+    .btn-group-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-add-cart, .btn-buy-now { border: none; padding: 14px 34px; border-radius: 50px; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; box-shadow: none; text-decoration: none; cursor: pointer; }
+    .btn-add-cart { background: #288ad6; color: #fff; }
+    .btn-buy-now { background: #e74c3c; color: #fff; }
+    .btn-add-cart:disabled, .btn-buy-now:disabled { background: #ccc; cursor: not-allowed; }
+    .product-desc { background: #fff; border-radius: 16px; padding: 24px 28px; line-height: 1.8; color: #444; font-size: 15px; margin-top: 30px; }
+    .product-desc h5 { font-weight: 700; color: #1a1a1a; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid #288ad6; display: inline-block; }
+    .product-desc p { margin-bottom: 12px; }
+    .product-desc img { max-width: 100%; height: auto; border-radius: 8px; margin: 12px 0; }
+    .breadcrumb-custom { background: #fff; border-radius: 12px; padding: 12px 20px; }
+    .breadcrumb-custom a { color: #288ad6; text-decoration: none; }
+    .breadcrumb-custom span { color: #666; }
+</style>
+
+<main class="container py-4">
+    <div class="breadcrumb-custom mb-4 small">
+        <a href="/">Trang chủ</a><span class="mx-2">/</span>
+        <a href="/san-pham/theo-nhom/@Model?.MaNhom" id="breadcrumb-nhom">@Model?.TenNhom</a><span class="mx-2">/</span>
+        <span id="breadcrumb-ten">@Model?.TenSanPham</span>
+    </div>
+
+    @if (Model != null)
+    {
+    <div class="row g-4 align-items-stretch">
+        <div class="col-md-4">
+            <div class="product-image">
+                <img id="product-img" src="@(string.IsNullOrEmpty(Model.Anh) ? "https://via.placeholder.com/400x400?text=No+Image" : Model.Anh)" alt="@Model.TenSanPham" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x400?text=No+Image';">
+            </div>
+        </div>
+        <div class="col-md-7 offset-md-1">
+            <div class="product-info-box">
+                <div class="product-badges" id="product-badges">
+                    @if (!string.IsNullOrEmpty(Model.TenNhom)) { <span class="badge-nhom" id="badge-nhom">@Model.TenNhom</span> }
+                    @if (Model.LaHot) { <span class="badge-hot" id="badge-hot">HOT</span> }
+                </div>
+                <h1 class="product-title" id="product-title">@Model.TenSanPham</h1>
+                <div class="price-current" id="product-price">@FormatGia(Model.DonGia)đ</div>
+
+                <div class="stock-text @(Model.SoLuong <= 0 ? "out" : Model.SoLuong <= 5 ? "low" : "")" id="stock-text">
+                    @if (Model.SoLuong > 0) { <span id="stock-display">Số lượng: @Model.SoLuong sản phẩm</span> } else { <span id="stock-display">Hết hàng</span> }
+                </div>
+
+                <div class="quantity-section">
+                    <label>Chọn số lượng:</label>
+                    <div class="quantity-row">
+                        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                        <input type="number" id="qty" class="qty-input" value="1" min="1" max="@Model.SoLuong">
+                        <button class="qty-btn" onclick="changeQty(1)">+</button>
+                    </div>
+                </div>
+                <div class="btn-group-actions">
+                    <button class="btn-add-cart" id="btn-add-cart" onclick="addToCart(@Model.MaSanPham)" @(Model.SoLuong <= 0 ? "disabled" : "")>
+                        <i class="fa-solid fa-cart-shopping me-2"></i> Thêm vào giỏ
+                    </button>
+                    <button class="btn-buy-now" id="btn-buy-now" onclick="buyNow(@Model.MaSanPham)" @(Model.SoLuong <= 0 ? "disabled" : "")>Mua ngay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="product-desc" id="product-desc-box" style="@(string.IsNullOrEmpty(Model.MoTa) || Model.MoTa.Trim() == "<p><br></p>" ? "display:none;" : "")">
+        <h5><i class="fa-solid fa-circle-info me-2"></i>Mô tả sản phẩm</h5>
+        <div id="product-desc-content">@Html.Raw(Model.MoTa)</div>
+    </div>
+    }
+    else
+    {
+    <div class="bg-white rounded-4 text-center py-5"><i class="fa-solid fa-box-open fs-1 text-secondary"></i><h5 class="text-secondary mt-3">Không tìm thấy sản phẩm</h5></div>
+    }
+
+    @if (sanPhamCungNhom.Any())
+    {
+    <section class="mt-5" id="related-section">
+        <div class="section-title text-center mb-5"><h2>Sản phẩm cùng nhóm</h2><p class="text-secondary small mt-3 mb-0">Có thể bạn cũng thích</p></div>
+        <div class="row gx-4 gy-5 row-cols-2 row-cols-md-4" id="related-list">
+            @foreach (var sp in sanPhamCungNhom.Take(8))
+            {
+            <div class="col">
+                <div class="product-card">
+                    <div class="product-thumb">
+                        @if (!string.IsNullOrEmpty(sp.TenNhom)) { <span class="badge-left">@sp.TenNhom</span> }
+                        @if (sp.LaHot) { <span class="badge-right">HOT</span> }
+                        <a href="/chi-tiet-san-pham/@sp.MaSanPham"><img src="@(string.IsNullOrEmpty(sp.Anh) ? "https://via.placeholder.com/300x300?text=No+Image" : sp.Anh)" alt="@sp.TenSanPham" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x300?text=No+Image';"></a>
+                    </div>
+                    <div class="product-info">
+                        <h6 class="product-name"><a href="/chi-tiet-san-pham/@sp.MaSanPham">@sp.TenSanPham</a></h6>
+                        <div class="product-price">@FormatGia(sp.DonGia)đ</div>
+                        <a href="/chi-tiet-san-pham/@sp.MaSanPham" class="btn-detail"><i class="fa-solid fa-eye me-1"></i> Xem chi tiết</a>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </section>
+    }
+</main>
+
+<!-- VÙNG DỮ LIỆU JSON: chứa cả sản phẩm chính + sản phẩm cùng nhóm -->
+<script type="application/json" id="product-detail-data">
+    @Html.Raw(System.Text.Json.JsonSerializer.Serialize(new
+    {
+    sanPham = Model == null ? null : new
+    {
+    Model.MaSanPham,
+    Model.TenSanPham,
+    Model.Anh,
+    Model.DonGia,
+    Model.TenNhom,
+    Model.MaNhom,
+    Model.LaHot,
+    Model.SoLuong,
+    Model.MoTa
+    },
+    sanPhamCungNhom = sanPhamCungNhom.Take(8).Select(sp => new
+    {
+    sp.MaSanPham,
+    sp.TenSanPham,
+    sp.Anh,
+    sp.DonGia,
+    sp.TenNhom,
+    sp.LaHot
+    })
+    }))
+</script>
+
+@section Scripts {
+<script src="~/js/user/chitietsanpham.js" asp-append-version="true"></script>
+}

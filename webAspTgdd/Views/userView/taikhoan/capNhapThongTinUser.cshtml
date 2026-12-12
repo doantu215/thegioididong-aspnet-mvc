@@ -1,0 +1,119 @@
+@model webAspTgdd.Models.taiKhoanUserModel
+@{
+    ViewData["Title"] = "Tài khoản của tôi";
+    Layout = "~/Views/userView/layout/layoutusser.cshtml";
+    string activeTab = ViewBag.ActiveTab ?? "info";
+}
+
+<style>
+    .account-card { background: #fff; border-radius: 12px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #eef0f2; }
+    .account-title { font-size: 24px; font-weight: 800; color: #1a1a1a; margin-bottom: 24px; text-align: center; }
+    
+    .nav-tabs { border-bottom: 2px solid #eee; }
+    .nav-tabs .nav-link { color: #666; font-weight: 600; border: none; padding: 12px 20px; background: transparent; }
+    .nav-tabs .nav-link.active { color: #0d6efd; border-bottom: 3px solid #0d6efd; background: transparent; }
+    
+    .form-control { border-radius: 8px; border: 1px solid #dee2e6; padding: 10px 14px; font-size: 15px; }
+    .form-control:focus { border-color: #0d6efd; box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15); }
+    
+    .btn-primary-custom { background: #0d6efd !important; border: none; padding: 12px; border-radius: 8px; font-weight: 700; color: #fff !important; width: 100%; transition: none !important; }
+    .btn-warning-custom { background: #f39c12 !important; border: none; padding: 12px; border-radius: 8px; font-weight: 700; color: #fff !important; width: 100%; transition: none !important; }
+</style>
+
+<main class="container py-5" style="min-height: 60vh;">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="account-card">
+                <h3 class="account-title"><i class="bi bi-person-circle me-2"></i>Tài khoản: @Model.TenDangNhap</h3>
+
+                <ul class="nav nav-tabs mb-4 justify-content-center" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link @(activeTab == "info" ? "active" : "")" id="info-tab" data-bs-toggle="tab" data-bs-target="#info" type="button" role="tab">Cập nhật thông tin</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link @(activeTab == "password" ? "active" : "")" id="password-tab" data-bs-toggle="tab" data-bs-target="#password" type="button" role="tab">Đổi mật khẩu</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="myTabContent">
+                    <!-- TAB 1: CẬP NHẬT THÔNG TIN -->
+                    <div class="tab-pane fade @(activeTab == "info" ? "show active" : "")" id="info" role="tabpanel">
+                        @if (ViewBag.ThongBao != null)
+                        {
+                            <div class="alert alert-success py-2 rounded-3">@ViewBag.ThongBao</div>
+                        }
+                        @if (ViewBag.LoiCapNhat != null)
+                        {
+                            <div class="alert alert-danger py-2 rounded-3">@ViewBag.LoiCapNhat</div>
+                        }
+
+                        <form asp-action="CapNhatThongTin" asp-controller="capNhapThongTinUser" method="post">
+                            <input type="hidden" name="MaUser" value="@Model.MaUser" />
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Tên đăng nhập</label>
+                                <input type="text" name="TenDangNhap" class="form-control" value="@Model.TenDangNhap" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Email</label>
+                                <input type="email" name="Email" class="form-control" value="@Model.Email" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Họ và Tên</label>
+                                <input type="text" name="HoTen" class="form-control" value="@Model.HoTen" placeholder="Nhập họ và tên" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Số điện thoại</label>
+                                <input type="text" name="SDT" class="form-control" value="@Model.SDT" placeholder="Nhập số điện thoại" />
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Địa chỉ</label>
+                                <input type="text" name="DiaChi" class="form-control" value="@Model.DiaChi" placeholder="Nhập địa chỉ" />
+                            </div>
+                            <button type="submit" class="btn-primary-custom">Lưu thay đổi</button>
+                        </form>
+                    </div>
+
+                    <!-- TAB 2: ĐỔI MẬT KHẨU -->
+                    <div class="tab-pane fade @(activeTab == "password" ? "show active" : "")" id="password" role="tabpanel">
+                        @if (ViewBag.ThongBaoDoiMatKhau != null)
+                        {
+                            <div class="alert alert-success py-2 rounded-3">@ViewBag.ThongBaoDoiMatKhau</div>
+                        }
+                        @if (ViewBag.LoiDoiMatKhau != null)
+                        {
+                            <div class="alert alert-danger py-2 rounded-3">@ViewBag.LoiDoiMatKhau</div>
+                        }
+
+                        <form asp-action="DoiMatKhau" asp-controller="capNhapThongTinUser" method="post">
+                            <input type="hidden" name="MaUser" value="@Model.MaUser" />
+                            
+                            <!-- ĐÃ XÓA Ô TÊN ĐĂNG NHẬP Ở ĐÂY -->
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Mật khẩu cũ</label>
+                                <input type="password" name="matKhauCu" class="form-control" placeholder="Nhập mật khẩu cũ" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Mật khẩu mới</label>
+                                <input type="password" name="matKhauMoi" class="form-control" placeholder="Nhập mật khẩu mới" required />
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Xác nhận mật khẩu mới</label>
+                                <input type="password" name="xacNhanMatKhau" class="form-control" placeholder="Nhập lại mật khẩu mới" required />
+                            </div>
+                            <button type="submit" class="btn-warning-custom">Đổi mật khẩu</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4 pt-3 border-top">
+                    <a href="/" class="text-decoration-none text-muted fw-semibold">
+                        <i class="bi bi-arrow-left me-1"></i> Về trang chủ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

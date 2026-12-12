@@ -1,0 +1,220 @@
+@using webAspTgdd.Models.admin
+@model IEnumerable<webAspTgdd.Models.admin.phanQuyenModel>
+@{
+    ViewData["Title"] = "Quản lý Tài khoản Admin";
+    Layout = "~/Views/adminView/layout/layoutadmin.cshtml";
+    var allQuyen = ViewBag.AllQuyen as Dictionary<string, string> ?? new();
+    var danhSachNV = ViewBag.DanhSachNhanVien as List<NhanVienChuaCoTK> ?? new List<NhanVienChuaCoTK>();
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        <i class="bi bi-check-circle"></i> @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        <i class="bi bi-exclamation-triangle"></i> @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold"><i class="bi bi-person-gear text-primary me-2"></i>Quản lý Tài khoản Admin</h5>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalThemTK">
+            <i class="bi bi-plus-circle"></i> Tạo tài khoản
+        </button>
+    </div>
+    <div class="card-body">
+        <table class="table table-bordered table-hover align-middle mb-0">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th style="width:90px">Mã NV</th>
+                    <th>Tên đăng nhập</th>
+                    <th>Tên nhân viên</th>
+                    <th>Quyền được cấp</th>
+                    <th>Lần đăng nhập cuối</th>
+                    <th style="width:200px">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var tk in Model)
+                {
+                    bool isRoot = tk.DanhSachQuyen.Contains("full");
+                    <tr>
+                        <td class="text-center">@tk.MaNhanVien</td>
+                        <td class="fw-bold">@tk.TenDangNhap</td>
+                        <td>@tk.TenNhanVien</td>
+                        <td>
+                            @if (isRoot)
+                            {
+                                <span class="badge bg-danger">ROOT — Toàn quyền</span>
+                            }
+                            else if (tk.DanhSachQuyen.Any())
+                            {
+                                foreach (var q in tk.DanhSachQuyen)
+                                {
+                                    <span class="badge bg-info text-dark me-1">@DanhSachQuyen.GetTen(q)</span>
+                                }
+                            }
+                            else
+                            {
+                                <span class="text-muted fst-italic">Chưa cấp quyền</span>
+                            }
+                        </td>
+                        <td class="text-center">
+                            @if (tk.LanDangNhapCuoi.HasValue)
+                            {
+                                <span class="text-success fw-semibold">
+                                    @tk.LanDangNhapCuoi.Value.ToString("dd/MM/yyyy HH:mm")
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="text-muted small">Chưa đăng nhập</span>
+                            }
+                        </td>
+                        <td class="text-center">
+                            @if (!isRoot)
+                            {
+                                <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#modalSua_@tk.MaNhanVien">
+                                    <i class="bi bi-pencil"></i> Phân quyền
+                                </button>
+                                <form method="post" action="/admin/taiKhoanAdmin/XoaTaiKhoan" class="d-inline"
+                                      onsubmit="return confirm('Xóa tài khoản @tk.TenDangNhap?');">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="maNhanVien" value="@tk.MaNhanVien" />
+                                    <button type="submit" class="btn btn-danger btn-sm">
+                                        <i class="bi bi-trash"></i> Xóa
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="text-muted small">—</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@foreach (var tk in Model)
+{
+    if (tk.DanhSachQuyen.Contains("full")) { continue; }
+
+    <div class="modal fade" id="modalSua_@tk.MaNhanVien" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <form method="post" action="/admin/taiKhoanAdmin/CapNhatQuyen">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="maNhanVien" value="@tk.MaNhanVien" />
+                    <div class="modal-header bg-warning">
+                        <h5 class="modal-title"><i class="bi bi-shield-check"></i> Sửa tài khoản: <b>@tk.TenNhanVien</b></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Tên đăng nhập</label>
+                                <input type="text" name="tenDangNhap" class="form-control" value="@tk.TenDangNhap" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Mật khẩu</label>
+                                <input type="text" name="matKhau" class="form-control" value="@tk.MatKhau" required />
+                            </div>
+                        </div>
+
+                        <hr />
+                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-shield-lock"></i> Phân quyền</h6>
+                        
+                        <div class="row bg-light p-3 rounded border">
+                            @foreach (var q in allQuyen)
+                            {
+                                bool isChecked = tk.DanhSachQuyen.Contains(q.Key);
+                                <div class="col-md-4 mb-2">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox"
+                                               name="quyen" value="@q.Key"
+                                               id="q_@(tk.MaNhanVien)_@q.Key"
+                                               @(isChecked ? "checked" : "") />
+                                        <label class="form-check-label" for="q_@(tk.MaNhanVien)_@q.Key">@q.Value</label>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                        <button type="submit" class="btn btn-warning"><i class="bi bi-save"></i> Lưu thay đổi</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="modal fade" id="modalThemTK" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <form method="post" action="/admin/taiKhoanAdmin/ThemTaiKhoan">
+                @Html.AntiForgeryToken()
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="bi bi-person-plus"></i> Tạo tài khoản Admin</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Chọn nhân viên</label>
+                            <select name="maNhanVien" class="form-select" required>
+                                <option value="">-- Chọn nhân viên --</option>
+                                @foreach (var nv in danhSachNV)
+                                {
+                                    <option value="@nv.MaNhanVien">@nv.MaNhanVien - @nv.TenNhanVien</option>
+                                }
+                            </select>
+                            <small class="text-muted">Chỉ hiển thị nhân viên chưa có tài khoản</small>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Tên đăng nhập</label>
+                            <input type="text" name="tenDangNhap" class="form-control" required />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Mật khẩu</label>
+                            <input type="text" name="matKhau" class="form-control" required />
+                        </div>
+                    </div>
+
+                    <hr />
+                    <h6 class="fw-bold text-primary mb-3"><i class="bi bi-shield-lock"></i> Phân quyền (Tích chọn các quyền được phép truy cập)</h6>
+                    <div class="row bg-light p-3 rounded border">
+                        @foreach (var q in allQuyen)
+                        {
+                            <div class="col-md-4 mb-2">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" name="quyen" value="@q.Key" id="create_q_@q.Key">
+                                    <label class="form-check-label" for="create_q_@q.Key">@q.Value</label>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Tạo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin/taikhoan.js" asp-append-version="true"></script>
+}

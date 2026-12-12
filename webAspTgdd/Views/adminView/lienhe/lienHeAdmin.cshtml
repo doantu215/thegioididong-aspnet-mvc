@@ -1,0 +1,190 @@
+@model List<webAspTgdd.Models.lienhe.lienHeModel>
+@{
+    ViewData["Title"] = "Quản lý Liên hệ";
+    Layout = "~/Views/adminView/layout/layoutadmin.cshtml";
+}
+
+<style>
+    .table-hover > tbody > tr:hover > * { --bs-table-accent-bg: transparent !important; }
+    .attachment-thumb { width: 60px; height: 60px; object-fit: cover; border-radius: 6px; border: 1px solid #ddd; }
+    .video-thumb { width: 60px; height: 60px; border-radius: 6px; background: #f8d7da; color: #dc3545; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold m-0"><i class="bi bi-envelope-paper me-2"></i> Quản lý Liên hệ</h3>
+</div>
+
+<div class="card shadow-sm border-0 rounded-3">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th class="py-3 px-4">Ngày Gửi</th>
+                    <th class="py-3">Khách Hàng</th>
+                    <th class="py-3">Nội Dung</th>
+                    <th class="py-3">Đính Kèm</th>
+                    <th class="py-3 text-center">Trạng Thái</th>
+                    <th class="py-3 text-center">Thao Tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || Model.Count == 0)
+                {
+                    <tr><td colspan="6" class="text-center py-5 text-muted">Chưa có tin nhắn liên hệ nào.</td></tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="px-4 text-nowrap">@item.NgayGui.ToString("dd/MM/yyyy HH:mm")</td>
+                            
+                            <td>
+                                @if (item.LaNhanVien)
+                                {
+                                    <span class="text-primary fw-bold">Nhân viên: </span> 
+                                    <span class="fw-bold">@item.HoTen</span>
+                                }
+                                else
+                                {
+                                    <span class="text-danger fw-bold">Khách hàng: </span> 
+                                    <div class="fw-bold">@(string.IsNullOrEmpty(item.HoTen) ? "Khách vãng lai" : item.HoTen)</div>
+                                    @if (!string.IsNullOrEmpty(item.SDT)) { <div class="small text-muted"><i class="bi bi-telephone me-1"></i>@item.SDT</div> }
+                                    @if (!string.IsNullOrEmpty(item.Email)) { <div class="small text-muted"><i class="bi bi-envelope me-1"></i>@item.Email</div> }
+                                }
+                            </td>
+                            
+                            <td style="max-width: 300px;">
+                                <div style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px;">
+                                    @item.NoiDung
+                                </div>
+                            </td>
+                            <td>
+                                @if (item.DanhSachTep != null && item.DanhSachTep.Count > 0)
+                                {
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @foreach (var tep in item.DanhSachTep)
+                                        {
+                                            if (tep.LoaiTep == "image")
+                                            {
+                                                <a href="@tep.DuongDan" target="_blank"><img src="@tep.DuongDan" class="attachment-thumb"></a>
+                                            }
+                                            else if (tep.LoaiTep == "video")
+                                            {
+                                                <a href="@tep.DuongDan" target="_blank" class="video-thumb"><i class="bi bi-play-circle fs-3"></i></a>
+                                            }
+                                        }
+                                    </div>
+                                }
+                                else { <span class="text-muted small">Không có</span> }
+                            </td>
+                            <td class="text-center">
+                                @if (!item.LaNhanVien)
+                                {
+                                    <select class="form-select form-select-sm fw-bold mx-auto @(item.TrangThai == "chua_xu_ly" ? "text-warning border-warning" : "text-success border-success")" 
+                                            style="width: 140px;" 
+                                            onchange="capNhatTrangThai(@item.MaLienHe, this.value)">
+                                        <option value="chua_xu_ly" selected="@(item.TrangThai == "chua_xu_ly")">Chờ xử lý</option>
+                                        <option value="da_xu_ly" selected="@(item.TrangThai == "da_xu_ly")">Đã xử lý</option>
+                                    </select>
+                                }
+                                else
+                                {
+                                    <span class="text-muted fst-italic small">Không có</span>
+                                }
+                            </td>
+                            <td class="text-center text-nowrap">
+                                <button type="button" class="btn btn-sm btn-primary fw-semibold" data-bs-toggle="modal" data-bs-target="#modalChiTiet_@item.MaLienHe">
+                                    <i class="bi bi-eye"></i> Xem
+                                </button>
+                                @if (item.MaUser.HasValue)
+                                {
+                                    <a href="/admin/chat?maUser=@item.MaUser" class="btn btn-sm btn-success fw-semibold ms-1">
+                                        <i class="bi bi-chat-dots"></i> Chat
+                                    </a>
+                                }
+                                <div class="modal fade" id="modalChiTiet_@item.MaLienHe" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog modal-lg modal-dialog-centered">
+                                        <div class="modal-content text-start border-0 shadow">
+                                            <div class="modal-header bg-primary text-white">
+                                                <h5 class="modal-title fw-bold"><i class="bi bi-envelope-open me-2"></i>Chi tiết liên hệ #@item.MaLienHe</h5>
+                                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body p-4">
+                                                <div class="row mb-3">
+                                                    <div class="col-md-6 mb-2">
+                                                        <div class="text-muted small">Người gửi</div>
+                                                        <div class="fw-bold">
+                                                            @if (item.LaNhanVien)
+                                                            {
+                                                                <span class="text-primary">Nhân viên: </span> @item.HoTen
+                                                            }
+                                                            else
+                                                            {
+                                                                <span class="text-danger">Khách hàng: </span> @(string.IsNullOrEmpty(item.HoTen) ? "Khách vãng lai" : item.HoTen)
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 mb-2">
+                                                        <div class="text-muted small">Số điện thoại</div>
+                                                        <div class="fw-bold">@(string.IsNullOrEmpty(item.SDT) ? "Không có" : item.SDT)</div>
+                                                    </div>
+                                                    <div class="col-md-6 mb-2">
+                                                        <div class="text-muted small">Email</div>
+                                                        <div class="fw-bold">@(string.IsNullOrEmpty(item.Email) ? "Không có" : item.Email)</div>
+                                                    </div>
+                                                    <div class="col-md-6 mb-2">
+                                                        <div class="text-muted small">Địa chỉ</div>
+                                                        <div class="fw-bold">@(string.IsNullOrEmpty(item.DiaChi) ? "Không có" : item.DiaChi)</div>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-4">
+                                                    <div class="text-muted small mb-1">Nội dung tin nhắn</div>
+                                                    <div class="bg-light p-3 rounded border" style="white-space: pre-wrap;">@item.NoiDung</div>
+                                                </div>
+                                                @if (item.DanhSachTep != null && item.DanhSachTep.Count > 0)
+                                                {
+                                                    <div>
+                                                        <div class="text-muted small mb-2">Tệp đính kèm (@item.DanhSachTep.Count)</div>
+                                                        <div class="d-flex flex-wrap gap-3">
+                                                            @foreach (var tep in item.DanhSachTep)
+                                                            {
+                                                                if (tep.LoaiTep == "image")
+                                                                {
+                                                                    <a href="@tep.DuongDan" target="_blank"><img src="@tep.DuongDan" style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px; border: 1px solid #ddd;"></a>
+                                                                }
+                                                                else if (tep.LoaiTep == "video")
+                                                                {
+                                                                    <video src="@tep.DuongDan" controls style="width: 250px; border-radius: 8px; border: 1px solid #ddd;"></video>
+                                                                }
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                }
+                                            </div>
+                                            <div class="modal-footer bg-light">
+                                                <button type="button" class="btn btn-secondary fw-semibold" data-bs-dismiss="modal">Đóng</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script type="application/json" id="admin-contact-data">
+    @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(item => new
+    {
+        item.MaLienHe,
+        item.TrangThai
+    })))
+</script>
+
+@section Scripts {
+    <script src="~/js/admin/lienhe.js" asp-append-version="true"></script>
+}

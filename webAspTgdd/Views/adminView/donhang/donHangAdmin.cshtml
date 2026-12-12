@@ -1,0 +1,199 @@
+@model List<webAspTgdd.Models.donhang.donHangModel>
+@{
+    ViewData["Title"] = "Quản lý Đơn hàng";
+    Layout = "~/Views/adminView/layout/layoutadmin.cshtml"; 
+    Func<decimal, string> FormatGia = (gia) => gia.ToString("N0").Replace(",", ".");
+    string tuKhoa = ViewBag.TuKhoa ?? "";
+}
+
+<style>
+    .status-badge { padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-block; }
+    .status-cho { background: #fff3cd; color: #856404; }
+    .status-dong-hang { background: #cce5ff; color: #004085; }
+    .status-dang-giao { background: #d1ecf1; color: #0c5460; }
+    .status-da-giao { background: #d4edda; color: #155724; }
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <h3 class="fw-bold m-0"><i class="bi bi-receipt me-2"></i> Quản lý Đơn hàng</h3>
+    
+    <!-- FORM TÌM KIẾM -->
+    <form method="get" action="/admin/donHangAdmin" class="d-flex gap-2" style="max-width: 400px; width: 100%;">
+        <input type="text" name="tuKhoa" value="@tuKhoa" class="form-control" 
+               placeholder="Tìm theo Mã đơn, Tên, SĐT..." />
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-search"></i>
+        </button>
+        @if (!string.IsNullOrEmpty(tuKhoa))
+        {
+            <a href="/admin/donHangAdmin" class="btn btn-secondary" title="Xóa bộ lọc">
+                <i class="bi bi-x-lg"></i>
+            </a>
+        }
+    </form>
+</div>
+
+@if (!string.IsNullOrEmpty(tuKhoa))
+{
+    <div class="alert alert-info py-2">
+        <i class="bi bi-info-circle me-1"></i> Đang tìm kiếm theo từ khóa: <strong>@tuKhoa</strong>. 
+        Tìm thấy <strong>@Model.Count</strong> đơn hàng.
+    </div>
+}
+
+<div class="card shadow-sm border-0 rounded-3">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th class="py-3 px-4">Mã Đơn</th>
+                    <th class="py-3">Khách Hàng</th>
+                    <th class="py-3">Ngày Đặt</th>
+                    <th class="py-3">Tổng Tiền</th>
+                    <th class="py-3">Trạng Thái Hiện Tại</th>
+                    <th class="py-3">Cập Nhật Trạng Thái</th>
+                    <th class="py-3 text-center">Thao Tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if(Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="7" class="text-center py-5 text-muted">Không tìm thấy đơn hàng nào phù hợp.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr id="row-@item.MaDonHang">
+                            <td class="px-4 fw-bold text-primary">#@item.MaDonHang</td>
+                            <td>
+                                <div class="fw-semibold">@item.NguoiNhan</div>
+                                <div class="text-muted small"><i class="bi bi-telephone me-1"></i>@item.SoDienThoai</div>
+                            </td>
+                            <td>@item.NgayDat.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="fw-bold text-danger">@FormatGia(item.TongThanhToan)đ</td>
+                            <td>
+                                @{
+                                    string statusClass = item.TrangThai switch
+                                    {
+                                        "cho_xac_nhan" => "status-cho",
+                                        "dang_dong_hang" => "status-dong-hang",
+                                        "dang_giao" => "status-dang-giao",
+                                        "da_giao" => "status-da-giao",
+                                        _ => "bg-secondary text-white"
+                                    };
+                                    string statusText = item.TrangThai switch
+                                    {
+                                        "cho_xac_nhan" => "Chờ xác nhận",
+                                        "dang_dong_hang" => "Đang đóng hàng",
+                                        "dang_giao" => "Đang giao hàng",
+                                        "da_giao" => "Giao thành công",
+                                        _ => "Không xác định"
+                                    };
+                                }
+                                <span class="status-badge @statusClass" id="badge-@item.MaDonHang">@statusText</span>
+                            </td>
+                            <td>
+                                <select class="form-select form-select-sm fw-semibold" style="width: 170px;" 
+                                        onchange="capNhatTrangThai(@item.MaDonHang, this)">
+                                    <option value="cho_xac_nhan" selected="@(item.TrangThai == "cho_xac_nhan")">Chờ xác nhận</option>
+                                    <option value="dang_dong_hang" selected="@(item.TrangThai == "dang_dong_hang")">Đang đóng hàng</option>
+                                    <option value="dang_giao" selected="@(item.TrangThai == "dang_giao")">Đang giao hàng</option>
+                                    <option value="da_giao" selected="@(item.TrangThai == "da_giao")">Giao thành công</option>
+                                </select>
+                            </td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-sm btn-info text-white fw-semibold" onclick="xemChiTiet(@item.MaDonHang)" style="white-space: nowrap;">
+                                    <i class="bi bi-eye"></i> Xem
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- MODAL CHI TIẾT (giữ nguyên) -->
+<div class="modal fade" id="modalChiTiet" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title fw-bold"><i class="bi bi-receipt me-2"></i> Chi tiết đơn hàng <span id="modalMaDon"></span></h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-person-lines-fill me-2"></i> Thông tin nhận hàng</h6>
+                        <div class="mb-1"><strong>Người nhận:</strong> <span id="modalNguoiNhan"></span></div>
+                        <div class="mb-1"><strong>Điện thoại:</strong> <span id="modalSDT"></span></div>
+                        <div class="mb-1"><strong>Địa chỉ:</strong> <span id="modalDiaChi"></span></div>
+                        <div class="mb-1"><strong>Ghi chú:</strong> <span id="modalGhiChu"></span></div>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-credit-card me-2"></i> Thanh toán</h6>
+                        <div class="mb-1"><strong>Phương thức:</strong> <span id="modalPTTT"></span></div>
+                        <div class="mb-1"><strong>Ngày đặt:</strong> <span id="modalNgayDat"></span></div>
+                        <div class="mb-1"><strong>Trạng thái:</strong> <span id="modalTrangThai" class="badge bg-info text-dark"></span></div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold text-primary mb-3"><i class="bi bi-box-seam me-2"></i> Sản phẩm cần đóng gói</h6>
+                <div class="table-responsive border rounded">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="py-2 px-3">Sản phẩm</th>
+                                <th class="py-2 text-center">SL</th>
+                                <th class="py-2 text-end px-3">Thành tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody id="modalDanhSachSP"></tbody>
+                    </table>
+                </div>
+
+                <div class="row justify-content-end mt-3">
+                    <div class="col-md-6">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="text-muted">Tạm tính:</span>
+                            <span class="fw-semibold" id="modalTamTinh">0đ</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Phí vận chuyển:</span>
+                            <span class="fw-semibold" id="modalPhiShip">0đ</span>
+                        </div>
+                        <div class="d-flex justify-content-between border-top pt-2">
+                            <span class="fs-6 fw-bold">Tổng cộng:</span>
+                            <span class="fs-5 fw-bold text-danger" id="modalTongCong">0đ</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer bg-light">
+                <button type="button" class="btn btn-secondary fw-semibold" data-bs-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- VÙNG DỮ LIỆU JSON ĐỂ JS ĐỌC -->
+<script type="application/json" id="admin-order-data">
+    @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(item => new
+    {
+        item.MaDonHang,
+        item.NguoiNhan,
+        item.SoDienThoai,
+        item.NgayDat,
+        item.TongThanhToan,
+        item.TrangThai
+    })))
+</script>
+
+@section Scripts {
+    <script src="~/js/admin/donhang.js" asp-append-version="true"></script>
+}

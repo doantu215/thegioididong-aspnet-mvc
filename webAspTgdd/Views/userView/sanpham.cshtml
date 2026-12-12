@@ -1,0 +1,112 @@
+@model IEnumerable<webAspTgdd.Models.sanpham.sanPhamModel>
+
+@{
+ViewData["Title"] = "Sản phẩm";
+Layout = "~/Views/userView/layout/layoutusser.cshtml";
+
+var danhSachNhom = ViewBag.DanhSachNhom as List<webAspTgdd.Models.nhomsanpham.nhomSanPhamModel> ?? new List<webAspTgdd.Models.nhomsanpham.nhomSanPhamModel>();
+var maNhomHienTai = ViewBag.MaNhomHienTai as int? ?? 0;
+var tuKhoa = ViewBag.TuKhoa as string ?? "";
+
+Func<decimal, string> FormatGia = (gia) => gia.ToString("N0").Replace(",", ".");
+}
+
+<style>
+    /* ... (GIỮ NGUYÊN TOÀN BỘ CSS CỦA BẠN) ... */
+    .breadcrumb-custom { background: #fff; border-radius: 12px; padding: 12px 20px; }
+    .breadcrumb-custom a { color: #288ad6; text-decoration: none; }
+    .breadcrumb-custom span { color: #666; }
+    .sidebar-nhom { background: #fff; border-radius: 16px; padding: 20px 16px; box-shadow: 0 3px 10px rgba(0,0,0,0.06); height: 100%; }
+    .sidebar-nhom h5 { font-weight: 700; color: #1a1a1a; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 2px solid #288ad6; }
+    .sidebar-nhom .nhom-item { display: block; padding: 10px 14px; border-radius: 10px; color: #333; text-decoration: none; font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .sidebar-nhom .nhom-item.active { background: #288ad6; color: #fff; font-weight: 700; }
+    .filter-box { background: #fff; border-radius: 16px; padding: 18px 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.06); margin-bottom: 24px; }
+    .btn-filter { background: #288ad6 !important; color: #fff !important; border: none !important; padding: 10px 24px; border-radius: 30px; font-weight: 600; }
+    .btn-reset { background: #fff !important; color: #e74c3c !important; border: 1.5px solid #e74c3c !important; padding: 10px 20px; border-radius: 30px; font-weight: 600; text-decoration: none; }
+    .content-right { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.06); height: 100%; }
+    .pagination-custom { display: flex; justify-content: center; gap: 6px; margin-top: 30px; list-style: none; padding: 0; flex-wrap: wrap; }
+    .pagination-custom .page-link { padding: 9px 15px; border: 1px solid #e0e0e0; color: #333; border-radius: 8px; text-decoration: none; font-weight: 500; background-color: #fff !important; display: block; }
+    .pagination-custom .active .page-link { background-color: #288ad6 !important; color: #fff !important; border-color: #288ad6 !important; }
+    .pagination-custom .disabled .page-link { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+</style>
+
+<main class="container py-4">
+    <!-- GIỮ NGUYÊN TOÀN BỘ PHẦN HTML (BREADCRUMB, SIDEBAR, BỘ LỌC, DANH SÁCH) -->
+    <div class="breadcrumb-custom mb-4 small">
+        <a href="/">Trang chủ</a>
+        <span class="mx-2">/</span>
+        <span>Sản phẩm</span>
+    </div>
+
+    <div class="row g-4 d-flex align-items-stretch">
+        <div class="col-md-3">
+            <aside class="sidebar-nhom">
+                <h5><i class="fa-solid fa-list me-2"></i>Danh mục</h5>
+                <a href="/san-pham" class="nhom-item @(maNhomHienTai == 0 ? "active" : "")">
+                    <i class="fa-solid fa-layer-group me-2"></i>Tất cả sản phẩm
+                </a>
+                @foreach (var nhom in danhSachNhom)
+                {
+                <a href="/san-pham?nhomId=@nhom.MaNhom" class="nhom-item @(maNhomHienTai == nhom.MaNhom ? "active" : "")">
+                    <i class="fa-solid fa-folder me-2"></i>@nhom.TenNhom
+                </a>
+                }
+            </aside>
+        </div>
+
+        <div class="col-md-9">
+            <div class="content-right">
+                <div class="filter-box">
+                    <form method="get" action="/san-pham">
+                        <div class="row g-3 align-items-end">
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold small">Nhóm sản phẩm</label>
+                                <select name="nhomId" class="form-select">
+                                    <option value="">Tất cả nhóm</option>
+                                    @foreach (var nhom in danhSachNhom)
+                                    {
+                                    <option value="@nhom.MaNhom" selected="@(maNhomHienTai == nhom.MaNhom)">@nhom.TenNhom</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold small">Tìm theo tên</label>
+                                <input type="text" name="tuKhoa" class="form-control" placeholder="Nhập tên sản phẩm..." value="@tuKhoa">
+                            </div>
+                            <div class="col-md-4 d-flex gap-2">
+                                <button type="submit" class="btn-filter flex-grow-1"><i class="fa-solid fa-magnifying-glass me-1"></i> Lọc</button>
+                                <a href="/san-pham" class="btn-reset"><i class="fa-solid fa-rotate me-1"></i> Reset</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="row gx-4 gy-5 row-cols-2 row-cols-md-3" id="product-list"></div>
+                <ul class="pagination-custom" id="product-pagination"></ul>
+
+                <div id="empty-products" class="text-center py-5" style="display:none;">
+                    <i class="fa-solid fa-box-open fs-1 text-secondary"></i>
+                    <h5 class="text-secondary mt-3">Không có sản phẩm nào</h5>
+                    <a href="/san-pham" class="btn-reset mt-3"><i class="fa-solid fa-rotate me-1"></i> Xem tất cả</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script type="application/json" id="product-data">
+    @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(sp => new
+    {
+    sp.MaSanPham,
+    sp.TenSanPham,
+    sp.Anh,
+    sp.DonGia,
+    sp.TenNhom,
+    sp.LaHot
+    })))
+</script>
+
+@section Scripts {
+<!-- Chỉ nhúng file JS bên ngoài, xóa sạch thẻ <script> cũ ở đây -->
+<script src="~/js/user/sanpham.js" asp-append-version="true"></script>
+}

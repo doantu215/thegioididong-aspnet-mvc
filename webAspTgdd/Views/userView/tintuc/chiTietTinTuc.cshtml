@@ -1,0 +1,108 @@
+@model webAspTgdd.Models.tintuc.tinTucModel
+@{
+    ViewData["Title"] = Model.TieuDe;
+    Layout = "~/Views/userView/layout/layoutusser.cshtml";
+}
+
+<style>
+    .article-wrapper {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        border: 1px solid #eef0f2;
+        padding: 40px;
+    }
+    @@media (max-width: 768px) {
+        .article-wrapper { padding: 24px; }
+    }
+
+    /* TĂNG KÍCH THƯỚC TIÊU ĐỀ LÊN 36PX */
+    .article-title {
+        font-size: 36px;
+        line-height: 1.3;
+        font-weight: 800;
+        color: #1a1a1a;
+        margin-bottom: 16px;
+    }
+
+    .article-meta {
+        color: #888;
+        font-size: 14.5px;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #eee;
+    }
+
+    /* ẢNH ĐẠI DIỆN: Thu nhỏ, căn giữa, bo góc */
+    .article-image {
+        display: block;
+        margin: 0 auto 30px auto;
+        width: auto;
+        max-width: 85%; 
+        max-height: 450px; 
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .article-content {
+        font-size: 17px;
+        line-height: 1.8;
+        color: #333;
+        text-align: justify;
+    }
+
+    /* ẢNH TRONG NỘI DUNG: Thu nhỏ và căn giữa */
+    .article-content img { 
+        display: block;
+        margin: 24px auto; 
+        max-width: 80%; 
+        height: auto; 
+        border-radius: 8px; 
+    }
+    
+    .article-content p { margin-bottom: 16px; }
+    .article-content h2 { font-size: 26px; margin-top: 32px; margin-bottom: 16px; font-weight: 700; color: #1a1a1a; }
+    .article-content h3 { font-size: 22px; margin-top: 24px; margin-bottom: 12px; font-weight: 700; color: #1a1a1a; }
+    .article-content a { color: #0d6efd; text-decoration: none; }
+    .article-content a:hover { text-decoration: underline; }
+
+    .btn-back {
+        color: #666;
+        text-decoration: none;
+        font-weight: 600;
+    }
+    .btn-back:hover { color: #333; }
+</style>
+
+<main class="container py-5" style="min-height: 60vh; max-width: 1100px;">
+    
+    <div class="mb-4">
+        <a href="/tin-tuc" class="btn-back d-inline-flex align-items-center">
+            <i class="bi bi-arrow-left me-2"></i> Quay lại danh sách tin tức
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="article-wrapper">
+                
+                <h1 class="article-title">@Model.TieuDe</h1>
+                
+                <div class="article-meta">
+                    <i class="bi bi-calendar3 me-1"></i> Đăng ngày: @Model.NgayDang.ToString("dd/MM/yyyy HH:mm")
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.Anh))
+                {
+                    <img src="@Model.Anh" class="article-image" alt="@Model.TieuDe">
+                }
+
+                <div class="article-content">
+                    @Html.Raw(Model.NoiDung)
+                </div>
+
+            </div>
+        </div>
+    </div>
+</main>

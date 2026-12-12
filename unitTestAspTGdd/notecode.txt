@@ -1,0 +1,6 @@
+Thuộc tính	Tác dụng
+[DoNotParallelize]	Ngăn các test chạy song song
+[TestInitialize]	Khởi tạo trước mỗi test
+[TestCleanup]	Dọn dẹp sau mỗi test
+[ClassInitialize]	Khởi tạo một lần trước các test trong lớp
+[ClassCleanup]	Dọn dẹp một lần sau các test trong lớp

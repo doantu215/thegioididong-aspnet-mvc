@@ -1,0 +1,129 @@
+@model IEnumerable<webAspTgdd.Models.nhomsanpham.nhomSanPhamModel>
+
+@{
+    ViewData["Title"] = "Quản lý nhóm sản phẩm";
+    Layout = "~/Views/adminView/layout/layoutadmin.cshtml";
+}
+
+@if (TempData["ThongBao"] != null)
+{
+    <div class="alert alert-info alert-dismissible fade show">
+        @TempData["ThongBao"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold"><i class="bi bi-collection text-primary me-2"></i>Quản lý nhóm sản phẩm</h5>
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalThem">
+            <i class="bi bi-plus-circle me-1"></i>Thêm nhóm
+        </button>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th style="width:100px">Mã nhóm</th>
+                        <th style="width:220px">Tên nhóm</th>
+                        <th>Mô tả</th>
+                        <th style="width:190px">Chức năng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model == null || !Model.Any())
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center py-4 text-muted">Chưa có nhóm sản phẩm.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.MaNhom</td>
+                                <td><strong>@item.TenNhom</strong></td>
+                                <td>@(string.IsNullOrWhiteSpace(item.MoTa) ? "Chưa có mô tả" : item.MoTa)</td>
+                                <td>
+                                    <!-- Nút Sửa gọi Modal có ID riêng -->
+                                    <button type="button" class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#modalSua_@item.MaNhom">
+                                        <i class="bi bi-pencil-square"></i> Sửa
+                                    </button>
+                                    <form method="post" action="/admin/nhomSanPham/Delete/@item.MaNhom" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i> Xóa</button>
+                                    </form>
+                                </td>
+                            </tr>
+
+                            <!-- MODAL SỬA (RIÊNG CHO TỪNG NHÓM) -->
+                            <div class="modal fade" id="modalSua_@item.MaNhom" tabindex="-1">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content">
+                                        <form method="post" action="/admin/nhomSanPham/Edit/@item.MaNhom">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="MaNhom" value="@item.MaNhom" />
+                                            <div class="modal-header bg-warning">
+                                                <h5 class="modal-title">Sửa nhóm sản phẩm</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Tên nhóm</label>
+                                                    <input type="text" name="TenNhom" value="@item.TenNhom" class="form-control" maxlength="100" required />
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Mô tả</label>
+                                                    <textarea name="MoTa" class="form-control" rows="3" maxlength="500">@item.MoTa</textarea>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                                                <button type="submit" class="btn btn-warning">Cập nhật</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (Model != null && Model.Any())
+        {
+            <div class="text-muted mt-2">Tổng số: <strong>@Model.Count()</strong></div>
+        }
+    </div>
+</div>
+
+<!-- MODAL THÊM NHÓM SẢN PHẨM -->
+<div class="modal fade" id="modalThem" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form method="post" action="/admin/nhomSanPham/Create">
+                @Html.AntiForgeryToken()
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Thêm nhóm sản phẩm</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Tên nhóm</label>
+                        <input type="text" name="TenNhom" class="form-control" maxlength="100" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mô tả</label>
+                        <textarea name="MoTa" class="form-control" rows="3" maxlength="500"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

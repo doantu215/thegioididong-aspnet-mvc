@@ -1,0 +1,188 @@
+@model List<webAspTgdd.Models.sanpham.sanPhamModel>
+@{
+    ViewData["Title"] = "Giỏ hàng của tôi";
+    Layout = "~/Views/userView/layout/layoutusser.cshtml";
+
+    decimal tongTienSanPham = Model.Sum(x => x.SoLuong * x.DonGia);
+    int tongSanPham = Model.Sum(x => x.SoLuong);
+    decimal phiVanChuyen = 40000;
+    decimal tongThanhToan = tongTienSanPham + phiVanChuyen;
+
+    Func<decimal, string> FormatGia = (gia) => gia.ToString("N0").Replace(",", ".");
+}
+
+<style>
+    .cart-wrapper { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 24px; margin-bottom: 30px; }
+    .cart-title { font-size: 22px; font-weight: 700; color: #333; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #333; }
+    
+    .cart-table { width: 100%; border-collapse: collapse; }
+    .cart-table th { text-align: center; padding: 14px; background: #f8f9fa; font-weight: 600; color: #333; border: 1px solid #dee2e6; }
+    .cart-table td { text-align: center; padding: 14px; border: 1px solid #dee2e6; vertical-align: middle; color: #333; }
+    
+    .cart-product { display: flex; gap: 15px; align-items: center; text-align: left; }
+    .cart-product-img { width: 70px; height: 70px; border-radius: 6px; object-fit: cover; border: 1px solid #eee; }
+    .cart-product-info h4 { font-size: 16px; font-weight: 600; margin: 0; color: #333; }
+    
+    .cart-price-red { font-weight: 700; color: #e74c3c; }
+    
+    /* Nút tăng giảm số lượng giống trang chi tiết */
+    .qty-control { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .qty-btn { width: 32px; height: 32px; border: 2px solid #288ad6; background: #fff; color: #288ad6; cursor: pointer; font-size: 16px; font-weight: 700; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .qty-input { width: 50px; height: 32px; text-align: center; border: 2px solid #e0e0e0; border-radius: 20px; font-size: 15px; font-weight: 700; outline: none; }
+
+    /* NÚT XÓA: Nền đỏ chữ trắng, hover đậm hơn */
+    .btn-delete {
+        background-color: #dc3545 !important; /* Đảm bảo nền đỏ */
+        color: #fff !important;              /* Đảm bảo chữ trắng */
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: background-color 0.2s ease-in-out;
+    }
+    .btn-delete:hover {
+        background-color: #c82333 !important; /* Đỏ sẫm khi hover */
+        color: #fff !important;
+    }
+
+    .summary-box { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin-top: 20px; }
+    .summary-row { display: flex; justify-content: space-between; padding: 10px 0; font-size: 16px; color: #333; border-bottom: 1px solid #e0e0e0; }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row.total { font-size: 18px; font-weight: 700; border-top: 2px solid #333; margin-top: 10px; padding-top: 15px; }
+    
+    .cart-footer { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; }
+    .btn-continue { background: #fff; color: #333; border: 1px solid #333; padding: 10px 20px; border-radius: 4px; font-weight: 600; text-decoration: none; }
+    .btn-checkout { background: #28a745; color: #fff; border: none; padding: 12px 30px; border-radius: 4px; font-weight: 600; font-size: 16px; text-decoration: none; }
+    
+    .empty-cart { text-align: center; padding: 60px 20px; border: 1px dashed #ccc; border-radius: 8px; }
+    .empty-cart i { font-size: 60px; color: #999; margin-bottom: 15px; }
+    .empty-cart h3 { color: #333; font-size: 20px; font-weight: 600; }
+</style>
+
+<main class="container py-4" style="min-height: 60vh;">
+    <div class="cart-wrapper">
+        <h2 class="cart-title">Giỏ hàng của tôi</h2>
+
+        @if (Model.Count == 0)
+        {
+            <div class="empty-cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <h3>Giỏ hàng trống</h3>
+                <p class="text-muted">Bạn chưa có sản phẩm nào trong giỏ hàng</p>
+                <a href="/san-pham" class="btn btn-primary mt-3" style="background: #333; border: none;">Mua sắm ngay</a>
+            </div>
+        }
+        else
+        {
+            <div style="overflow-x: auto;">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 40%;">Sản phẩm</th>
+                            <th style="width: 15%;">Đơn giá</th>
+                            <th style="width: 15%;">Số lượng</th>
+                            <th style="width: 15%;">Thành tiền</th>
+                            <th style="width: 15%;">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr id="row-@item.MaSanPham">
+                                <td>
+                                    <div class="cart-product">
+                                        <img class="cart-product-img" src="@(string.IsNullOrEmpty(item.Anh) ? "https://via.placeholder.com/80" : item.Anh)" alt="@item.TenSanPham">
+                                        <div class="cart-product-info">
+                                            <h4><a href="/chi-tiet-san-pham/@item.MaSanPham" class="text-decoration-none text-dark">@item.TenSanPham</a></h4>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="cart-price-red">@FormatGia(item.DonGia)đ</td>
+                                <td>
+                                    <div class="qty-control">
+                                        <button type="button" class="qty-btn" onclick="updateQty(@item.MaSanPham, -1)">−</button>
+                                        <input type="number" id="qty-@item.MaSanPham" class="qty-input" value="@item.SoLuong" readonly>
+                                        <button type="button" class="qty-btn" onclick="updateQty(@item.MaSanPham, 1)">+</button>
+                                    </div>
+                                </td>
+                                <td class="cart-price-red" id="subtotal-@item.MaSanPham">@FormatGia(item.SoLuong * item.DonGia)đ</td>
+                                <td>
+                                    <!-- Đã đổi class sang btn-delete -->
+                                    <a href="/gio-hang/xoa?maSanPham=@item.MaSanPham" class="btn-delete" onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này?');">
+                                        <i class="fa-solid fa-trash"></i> Xóa
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="summary-box">
+                <div class="summary-row">
+                    <span>Tạm tính (<span id="total-items">@tongSanPham</span> sản phẩm):</span>
+                    <span class="cart-price-red" id="total-price">@FormatGia(tongTienSanPham)đ</span>
+                </div>
+                <div class="summary-row">
+                    <span>Phí vận chuyển:</span>
+                    <span class="cart-price-red">@FormatGia(phiVanChuyen)đ</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Tổng thanh toán:</span>
+                    <span class="cart-price-red" id="final-total" style="font-size: 20px;">@FormatGia(tongThanhToan)đ</span>
+                </div>
+            </div>
+
+            <div class="cart-footer">
+                <a href="/san-pham" class="btn-continue">
+                    <i class="fa-solid fa-arrow-left me-1"></i> Tiếp tục mua sắm
+                </a>
+                <a href="/thanh-toan" class="btn-checkout">
+                    Thanh toán @FormatGia(tongThanhToan)đ
+                </a>
+            </div>
+        }
+    </div>
+</main>
+
+@section Scripts {
+    <script>
+        async function updateQty(maSanPham, delta) {
+            const input = document.getElementById('qty-' + maSanPham);
+            let newQty = parseInt(input.value) + delta;
+            
+            if (newQty < 1) newQty = 1;
+
+            const formData = new FormData();
+            formData.append('maSanPham', maSanPham);
+            formData.append('soLuong', newQty);
+
+            try {
+                const response = await fetch('/gio-hang/capnhatsoluong', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    // XỬ LÝ LỖI: Nếu số lượng vượt quá tồn kho thì chặn lại
+                    if (!data.success) {
+                        alert(data.message || 'Số lượng vượt quá tồn kho!');
+                        return;
+                    }
+
+                    input.value = newQty;
+                    location.reload(); // Tải lại trang để cập nhật tổng tiền chuẩn xác
+                }
+            } catch (error) {
+                console.error("Lỗi cập nhật số lượng:", error);
+            }
+        }
+    </script>
+}

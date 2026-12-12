@@ -1,0 +1,203 @@
+@model List<dynamic>
+@{
+    ViewData["Title"] = "Thống kê & Báo cáo";
+    Layout = "~/Views/adminView/layout/layoutadmin.cshtml";
+    
+    var tongQuan = ViewBag.TongQuan;
+    decimal tongDoanhThu = tongQuan?.TongDoanhThu ?? 0;
+    int tongDonHang = tongQuan?.TongDonHang ?? 0;
+    int tongKhachHang = tongQuan?.TongKhachHang ?? 0;
+    int tongSanPham = tongQuan?.TongSanPham ?? 0;
+
+    Func<decimal, string> FormatGia = (gia) => gia.ToString("N0").Replace(",", ".");
+}
+
+<style>
+    .stat-card { border-radius: 16px; border: none; transition: 0.3s; overflow: hidden; }
+    .stat-card .card-body { padding: 24px; position: relative; }
+    .stat-icon { position: absolute; right: 20px; bottom: 10px; font-size: 60px; opacity: 0.15; transform: rotate(-15deg); }
+    .stat-title { font-size: 14px; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+    .stat-value { font-size: 26px; font-weight: 800; margin-bottom: 0; }
+    
+    .bg-gradient-blue { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; }
+    .bg-gradient-green { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; }
+    .bg-gradient-purple { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+    .bg-gradient-orange { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); color: white; }
+
+    .chart-container { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); margin-bottom: 24px; }
+    .table-custom th { background: #f8f9fa; font-weight: 600; border-bottom: 2px solid #eee; padding: 15px; white-space: nowrap; font-size: 14px; }
+    .table-custom td { vertical-align: middle; padding: 15px; border-bottom: 1px solid #eee; font-size: 14px; }
+</style>
+
+<div class="container-fluid px-0">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold m-0"><i class="bi bi-graph-up-arrow me-2 text-primary"></i> Thống kê & Báo cáo</h3>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card stat-card bg-gradient-blue shadow-sm">
+                <div class="card-body">
+                    <div class="stat-title">Tổng Doanh Thu</div>
+                    <h3 class="stat-value">@FormatGia(tongDoanhThu)đ</h3>
+                    <i class="bi bi-currency-dollar stat-icon"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card bg-gradient-green shadow-sm">
+                <div class="card-body">
+                    <div class="stat-title">Tổng Đơn Hàng</div>
+                    <h3 class="stat-value">@tongDonHang</h3>
+                    <i class="bi bi-receipt stat-icon"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card bg-gradient-purple shadow-sm">
+                <div class="card-body">
+                    <div class="stat-title">Khách Hàng</div>
+                    <h3 class="stat-value">@tongKhachHang</h3>
+                    <i class="bi bi-people stat-icon"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card bg-gradient-orange shadow-sm">
+                <div class="card-body">
+                    <div class="stat-title">Mã Sản Phẩm</div>
+                    <h3 class="stat-value">@tongSanPham</h3>
+                    <i class="bi bi-box-seam stat-icon"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BIỂU ĐỒ -->
+    <div class="row">
+        <div class="col-lg-8 mb-4">
+            <div class="chart-container h-100">
+                <h5 class="fw-bold mb-4 border-bottom pb-3">Top Sản Phẩm Bán Chạy</h5>
+                <!-- Giới hạn chiều cao để cột không bị kéo dài quá mức -->
+                <div style="height: 300px; position: relative;">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 mb-4">
+            <div class="chart-container h-100 d-flex flex-column justify-content-center align-items-center">
+                <h5 class="fw-bold mb-4 border-bottom pb-3 w-100">Tỷ Trọng Tồn Kho</h5>
+                <div style="height: 250px; width: 100%; position: relative;">
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BẢNG CHI TIẾT ĐẦY ĐỦ (ĐÃ BỎ CỘT GIÁ NHẬP VÀ ĐÃ NHẬP) -->
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-header bg-white py-3">
+            <h5 class="m-0 fw-bold text-dark"><i class="bi bi-list-columns-reverse me-2"></i> Báo cáo chi tiết sản phẩm</h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-custom align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="px-4">Sản phẩm</th>
+                        <th class="text-end">Giá Bán</th>
+                        <th class="text-center">Đã Bán</th>
+                        <th class="text-center">Còn Tồn</th>
+                        <th class="text-end px-4">Doanh Thu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="px-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="@(string.IsNullOrEmpty((string)item.Anh) ? "https://via.placeholder.com/50" : item.Anh)" 
+                                         style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid #eee;">
+                                    <div>
+                                        <div class="fw-semibold text-dark">@item.TenSanPham</div>
+                                        <div class="text-muted small">Mã: #@item.MaSanPham</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-end fw-bold text-dark">@FormatGia((decimal)item.GiaBan)đ</td>
+                            <td class="text-center fw-bold text-success">@item.DaBan</td>
+                            <td class="text-center">
+                                <span class="badge @(item.TonKho > 0 ? "bg-warning text-dark" : "bg-danger") py-2 px-3">
+                                    @item.TonKho
+                                </span>
+                            </td>
+                            <td class="text-end px-4 fw-bold text-danger">
+                                @FormatGia((decimal)item.DoanhThu)đ
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Chỉ lấy top 7 sản phẩm bán chạy nhất để biểu đồ không bị chật
+            const labels = @Html.Raw(Json.Serialize(Model.Select(x => x.TenSanPham).Take(7)));
+            const dataBan = @Html.Raw(Json.Serialize(Model.Select(x => x.DaBan).Take(7)));
+            const dataTon = @Html.Raw(Json.Serialize(Model.Select(x => x.TonKho).Take(7)));
+
+            const ctxBar = document.getElementById('barChart').getContext('2d');
+            new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Đã bán',
+                            data: dataBan,
+                            backgroundColor: 'rgba(40, 167, 69, 0.8)',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Tồn kho',
+                            data: dataTon,
+                            backgroundColor: 'rgba(255, 193, 7, 0.8)',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+
+            const ctxPie = document.getElementById('pieChart').getContext('2d');
+            new Chart(ctxPie, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: dataTon,
+                        backgroundColor: ['#4facfe', '#43e97b', '#667eea', '#fda085', '#f093fb', '#f6d365', '#00f2fe'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    cutout: '65%'
+                }
+            });
+        });
+    </script>
+}

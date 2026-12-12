@@ -1,0 +1,147 @@
+@model List<webAspTgdd.Models.sanpham.sanPhamModel>
+@{
+ViewData["Title"] = "Thanh toán";
+Layout = "~/Views/userView/layout/layoutusser.cshtml";
+
+bool isBuyNow = ViewBag.IsBuyNow ?? false;
+var user = ViewBag.User as webAspTgdd.Models.taiKhoanUserModel;
+
+decimal tongTienSanPham = Model.Sum(x => x.SoLuong * x.DonGia);
+decimal phiVanChuyen = 40000;
+decimal tongThanhToan = tongTienSanPham + phiVanChuyen;
+
+string FormatGia(decimal gia) => gia.ToString("N0").Replace(",", ".");
+}
+
+<style>
+    .checkout-wrap { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+    .checkout-info { flex: 1.5; min-width: 320px; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 24px; }
+    .checkout-order { flex: 1; min-width: 320px; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 24px; height: fit-content; }
+
+    .checkout-info h3, .checkout-order h3 { font-size: 20px; font-weight: 700; color: #333; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 2px solid #333; }
+
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-weight: 600; font-size: 14px; color: #333; margin-bottom: 6px; }
+    .form-group label span { color: #e74c3c; }
+    .form-control { width: 100%; padding: 10px 14px; border: 1px solid #dee2e6; border-radius: 6px; font-size: 14px; outline: none; }
+    .form-control:focus { border-color: #288ad6; }
+
+    .order-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f0f0f0; align-items: center; }
+    .order-item-img { width: 60px; height: 60px; border-radius: 6px; object-fit: cover; border: 1px solid #eee; }
+    .order-item-info { flex: 1; }
+    .order-item-name { font-size: 14px; font-weight: 600; color: #333; }
+    .order-item-qty { font-size: 12px; color: #666; }
+    .order-item-price { font-weight: 700; color: #e74c3c; font-size: 14px; }
+
+    .summary-box { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 16px; margin: 16px 0; }
+    .summary-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; color: #333; border-bottom: 1px solid #e0e0e0; }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row.total { font-size: 16px; font-weight: 700; border-top: 2px solid #333; margin-top: 8px; padding-top: 12px; }
+    .summary-row.total span:last-child { color: #e74c3c; font-size: 20px; }
+
+    .payment-option { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #e0e0e0; border-radius: 8px; margin-bottom: 10px; cursor: pointer; }
+    .payment-option:hover { border-color: #288ad6; background: #f0f7ff; }
+
+    .btn-place-order { width: 100%; background: #28a745; color: #fff; border: none; padding: 14px; border-radius: 50px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 16px; }
+    .btn-place-order:hover { background: #218838; }
+    .buy-now-note { background: #fff8e1; border: 1px solid #ffeeba; color: #856404; padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; font-size: 13px; }
+</style>
+
+<main class="container py-4" style="min-height: 60vh;">
+    <div class="mb-3">
+        <a href="/gio-hang" class="text-decoration-none" style="color: #288ad6;">
+            <i class="fa-solid fa-arrow-left me-1"></i> Quay lại giỏ hàng
+        </a>
+    </div>
+
+    @if (TempData["Loi"] != null)
+    {
+    <div class="alert alert-danger py-2">@TempData["Loi"]</div>
+    }
+
+    @if (isBuyNow)
+    {
+    <div class="buy-now-note">
+        <i class="fa-solid fa-bolt me-1"></i> Bạn đang thanh toán sản phẩm <strong>Mua ngay</strong>.
+    </div>
+    }
+
+    <form asp-controller="thanhToanUser" asp-action="DatHang" method="post">
+        <div class="checkout-wrap">
+            <!-- THÔNG TIN NGƯỜI NHẬN -->
+            <div class="checkout-info">
+                <h3>Thông tin người nhận</h3>
+                <div class="form-group">
+                    <label>Tên người nhận <span>*</span></label>
+                    <input type="text" name="nguoiNhan" class="form-control" value="@(ViewBag.NguoiNhan ?? user?.HoTen)" placeholder="Họ và tên người nhận" required />
+                </div>
+                <div class="form-group">
+                    <label>Số điện thoại <span>*</span></label>
+                    <input type="tel" name="soDienThoai" class="form-control" value="@(ViewBag.SoDienThoai ?? user?.SDT)" placeholder="Số điện thoại liên hệ" required />
+                </div>
+                <div class="form-group">
+                    <label>Địa chỉ <span>*</span></label>
+                    <input type="text" name="diaChi" class="form-control" value="@(ViewBag.DiaChi ?? user?.DiaChi)" placeholder="Địa chỉ giao hàng" required />
+                </div>
+                <div class="form-group">
+                    <label>Ghi chú</label>
+                    <textarea name="ghiChu" class="form-control" rows="3" placeholder="Ghi chú về đơn hàng...">@ViewBag.GhiChu</textarea>
+                </div>
+            </div>
+
+            <!-- ĐƠN HÀNG -->
+            <div class="checkout-order">
+                <h3>Đơn hàng của bạn</h3>
+
+                @foreach (var item in Model)
+                {
+                <div class="order-item">
+                    <img class="order-item-img" src="@(string.IsNullOrEmpty(item.Anh) ? "https://via.placeholder.com/60" : item.Anh)" alt="@item.TenSanPham">
+                    <div class="order-item-info">
+                        <div class="order-item-name">@item.TenSanPham</div>
+                        <div class="order-item-qty">Số lượng: @item.SoLuong</div>
+                    </div>
+                    <div class="order-item-price">@FormatGia(item.SoLuong * item.DonGia)đ</div>
+                </div>
+                }
+
+                <div class="summary-box">
+                    <div class="summary-row">
+                        <span>Tạm tính</span>
+                        <span>@FormatGia(tongTienSanPham)đ</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Phí vận chuyển</span>
+                        <span>@FormatGia(phiVanChuyen)đ</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Tổng cộng</span>
+                        <span>@FormatGia(tongThanhToan)đ</span>
+                    </div>
+                </div>
+
+                <div class="payment-methods">
+                    <label class="payment-option">
+                        <input type="radio" name="phuongThucThanhToan" value="cod" checked>
+                        <div><span style="font-weight: 600;">💰 Thanh toán khi nhận hàng (COD)</span></div>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="phuongThucThanhToan" value="bank_transfer">
+                        <div><span style="font-weight: 600;">🏦 Chuyển khoản ngân hàng</span></div>
+                    </label>
+                </div>
+
+                <input type="hidden" name="isBuyNow" value="@(isBuyNow ? "true" : "false")" />
+                @if (isBuyNow && Model.Count > 0)
+                {
+                <input type="hidden" name="maSanPhamBuyNow" value="@Model[0].MaSanPham" />
+                <input type="hidden" name="soLuongBuyNow" value="@Model[0].SoLuong" />
+                }
+
+                <button type="submit" class="btn-place-order">
+                    <i class="fa-solid fa-check-circle me-1"></i> ĐẶT HÀNG
+                </button>
+            </div>
+        </div>
+    </form>
+</main>

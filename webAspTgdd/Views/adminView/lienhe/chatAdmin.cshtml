@@ -1,0 +1,185 @@
+@model List<webAspTgdd.Models.lienhe.chatModel>
+@{
+    ViewData["Title"] = "Quản lý Chat";
+    Layout = "~/Views/adminView/layout/layoutadmin.cshtml";
+    var danhSachPhong = ViewBag.DanhSachPhong as List<webAspTgdd.Models.lienhe.chatModel>;
+    var userSelected = ViewBag.UserSelected as webAspTgdd.Models.taiKhoanUserModel;
+    int maUserSelected = ViewBag.MaUserSelected ?? 0;
+}
+
+<style>
+    .chat-list-item.active { background-color: #0d6efd !important; color: white !important; }
+    .chat-list-item.active .text-muted, .chat-list-item.active small { color: #e0e0e0 !important; }
+    .chat-box { background-color: #f8f9fa; }
+    .msg-bubble { max-width: 75%; padding: 12px 16px; border-radius: 16px; word-wrap: break-word; }
+    .msg-admin { background-color: #0d6efd; color: white; border-bottom-right-radius: 4px; }
+    .msg-user { background-color: #ffffff; border: 1px solid #dee2e6; color: #333; border-bottom-left-radius: 4px; }
+</style>
+
+<div class="row g-3" style="height: 75vh;">
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white fw-bold py-3">
+                <i class="bi bi-people-fill me-2 text-primary"></i> Danh sách hội thoại
+            </div>
+            <div class="list-group list-group-flush overflow-auto" style="height: calc(100% - 56px);">
+                @if (danhSachPhong != null && danhSachPhong.Count > 0)
+                {
+                    @foreach (var phong in danhSachPhong)
+                    {
+                        <a href="/admin/chat?maUser=@phong.MaUser" 
+                           class="list-group-item list-group-item-action border-bottom py-3 chat-list-item @(phong.MaUser == maUserSelected ? "active" : "")">
+                            <div class="d-flex w-100 justify-content-between align-items-center mb-1">
+                                <h6 class="mb-0 fw-bold">
+                                    <i class="bi bi-person-circle me-1"></i> 
+                                    @(string.IsNullOrEmpty(phong.HoTen) ? "Khách hàng" : phong.HoTen)
+                                </h6>
+                                <small class="text-muted">@phong.NgayGui.ToString("HH:mm")</small>
+                            </div>
+                            <p class="mb-0 small text-truncate" style="max-width: 90%;">
+                                @(phong.LoaiNguoiGui == "user" ? "Khách: " : "Admin: ") @phong.NoiDung
+                            </p>
+                        </a>
+                    }
+                }
+                else
+                {
+                    <div class="p-5 text-center text-muted">
+                        <i class="bi bi-chat-square-dots fs-1 mb-3"></i>
+                        <p>Chưa có ai nhắn tin.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0 h-100" style="display: flex; flex-direction: column;">
+            @if (userSelected != null)
+            {
+                <div class="card-header bg-primary text-white py-3 d-flex justify-content-between align-items-center">
+                    <span class="fw-bold fs-5">
+                        <i class="bi bi-person-lines-fill me-2"></i> 
+                        @(string.IsNullOrEmpty(userSelected.HoTen) ? "Khách hàng" : userSelected.HoTen)
+                    </span>
+                    <span class="small bg-white text-primary px-3 py-1 rounded-pill fw-bold">@userSelected.SDT</span>
+                </div>
+                
+                <div class="card-body overflow-auto chat-box" id="chatBox" style="flex: 1;">
+                    @if (Model.Count == 0)
+                    {
+                        <div class="text-center text-muted mt-5">
+                            <i class="bi bi-chat-square-text fs-1 mb-3"></i>
+                            <p>Chưa có tin nhắn nào.</p>
+                        </div>
+                    }
+                    @foreach (var tin in Model)
+                    {
+                        if (tin.LoaiNguoiGui == "admin")
+                        {
+                            <div class="d-flex justify-content-end mb-3">
+                                <div class="msg-bubble msg-admin shadow-sm">
+                                    @if (!string.IsNullOrEmpty(tin.NoiDung)) { <div>@tin.NoiDung</div> }
+
+                                    @if (!string.IsNullOrEmpty(tin.DuongDanTep))
+                                    {
+                                        if (tin.LoaiTep == "image")
+                                        {
+                                            <a href="@tin.DuongDanTep" target="_blank">
+                                                <img src="@tin.DuongDanTep" class="img-fluid rounded mt-2" style="max-height: 200px;">
+                                            </a>
+                                        }
+                                        else if (tin.LoaiTep == "video")
+                                        {
+                                            <video controls preload="metadata" playsinline class="img-fluid rounded mt-2" style="max-height: 200px; background: #000;">
+                                                <source src="@tin.DuongDanTep">
+                                            </video>
+                                        }
+                                    }
+                                    <div class="text-end text-white-50 mt-1" style="font-size: 11px;">Admin phản hồi • @tin.NgayGui.ToString("HH:mm")</div>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="d-flex justify-content-start mb-3">
+                                <div class="msg-bubble msg-user shadow-sm">
+                                    <span class="text-danger fw-bold">
+                                        @(string.IsNullOrEmpty(userSelected.HoTen) ? "Khách hàng" : userSelected.HoTen):
+                                    </span> 
+                                    @tin.NoiDung
+                                    
+                                    @if (!string.IsNullOrEmpty(tin.DuongDanTep))
+                                    {
+                                        if (tin.LoaiTep == "image")
+                                        {
+                                            <a href="@tin.DuongDanTep" target="_blank">
+                                                <img src="@tin.DuongDanTep" class="img-fluid rounded mt-2" style="max-height: 200px;">
+                                            </a>
+                                        }
+                                        else if (tin.LoaiTep == "video")
+                                        {
+                                            <video controls preload="metadata" playsinline class="img-fluid rounded mt-2" style="max-height: 200px; background: #000;">
+                                                <source src="@tin.DuongDanTep">
+                                            </video>
+                                        }
+                                    }
+                                    <div class="text-end text-muted mt-1" style="font-size: 11px;">@tin.NgayGui.ToString("HH:mm")</div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+
+                <div class="card-footer bg-white py-3">
+                    <form id="chatForm" class="d-flex gap-2" enctype="multipart/form-data">
+                        <input type="hidden" id="maUser" value="@userSelected.MaUser" />
+                        <input type="file" id="fileDinhKem" name="fileDinhKem" class="d-none" accept="image/*, video/*" onchange="updateFileName()">
+                        
+                        <button type="button" class="btn btn-outline-secondary" onclick="document.getElementById('fileDinhKem').click()">
+                            <i class="bi bi-paperclip"></i>
+                        </button>
+
+                        <input type="text" id="noiDung" class="form-control form-control-lg" placeholder="Nhập tin nhắn trả lời..." autocomplete="off">
+                        <button type="submit" id="btnSend" class="btn btn-primary px-4"><i class="bi bi-send-fill"></i></button>
+                    </form>
+                    <div id="fileName" class="text-muted small mt-1"></div>
+                </div>
+            }
+            else
+            {
+                <div class="card-body d-flex flex-column justify-content-center align-items-center text-muted">
+                    <i class="bi bi-chat-square-dots fs-1 mb-3 text-secondary"></i>
+                    <h5>Chọn một khách hàng để xem tin nhắn</h5>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<script type="application/json" id="admin-chat-data">
+    @Html.Raw(System.Text.Json.JsonSerializer.Serialize(new
+    {
+        maUserSelected = maUserSelected,
+        danhSachPhong = danhSachPhong?.Select(p => new
+        {
+            p.MaUser,
+            p.HoTen,
+            p.NoiDung,
+            p.NgayGui
+        }),
+        tinNhan = Model.Select(m => new
+        {
+           
+            m.LoaiNguoiGui,
+            m.NoiDung,
+            m.DuongDanTep,
+            m.LoaiTep,
+            m.NgayGui
+        })
+    }))
+</script>
+
+@section Scripts {
+    <script src="~/js/admin/chat.js" asp-append-version="true"></script>
+}

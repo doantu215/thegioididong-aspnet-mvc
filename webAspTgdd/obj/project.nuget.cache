@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "d4pKkNJ6h+0=",
+  "success": true,
+  "projectFilePath": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/webAspTgdd.csproj",
+  "expectedPackageFiles": [
+    "/Users/mrtu/.nuget/packages/microsoft.extensions.dependencyinjection.abstractions/8.0.2/microsoft.extensions.dependencyinjection.abstractions.8.0.2.nupkg.sha512",
+    "/Users/mrtu/.nuget/packages/microsoft.extensions.logging.abstractions/8.0.2/microsoft.extensions.logging.abstractions.8.0.2.nupkg.sha512",
+    "/Users/mrtu/.nuget/packages/mysqlconnector/2.6.2/mysqlconnector.2.6.2.nupkg.sha512"
+  ],
+  "logs": []
+}

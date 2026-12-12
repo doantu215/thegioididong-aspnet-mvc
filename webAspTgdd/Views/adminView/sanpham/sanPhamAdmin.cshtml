@@ -1,0 +1,270 @@
+@model IEnumerable<webAspTgdd.Models.sanpham.sanPhamModel>
+
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+    Layout = "~/Views/adminView/layout/layoutadmin.cshtml";
+    
+    var danhSachNhom = ViewBag.DanhSachNhom as List<webAspTgdd.Models.nhomsanpham.nhomSanPhamModel> ?? new List<webAspTgdd.Models.nhomsanpham.nhomSanPhamModel>();
+    string tuKhoa = ViewBag.TuKhoa ?? "";
+    int maNhomHienTai = ViewBag.MaNhomHienTai ?? 0;
+}
+
+<style>
+    .form-check-input:checked {
+        background-color: #dc3545 !important;
+        border-color: #dc3545 !important;
+    }
+</style>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <h5 class="mb-0 fw-bold"><i class="bi bi-phone text-primary me-2"></i>Danh sách sản phẩm</h5>
+        
+        <div class="d-flex gap-2 flex-wrap">
+            <!-- FORM TÌM KIẾM -->
+            <form method="get" action="/admin/sanPham" class="d-flex gap-2" style="max-width: 500px;">
+                <input type="text" name="tuKhoa" value="@tuKhoa" class="form-control" 
+                       placeholder="Tìm theo tên sản phẩm..." style="width: 200px;" autocomplete="off" />
+                
+                <select name="maNhom" class="form-select" style="width: 180px;">
+                    <option value="0">-- Tất cả nhóm --</option>
+                    @foreach (var nhom in danhSachNhom)
+                    {
+                        <option value="@nhom.MaNhom" selected="@(nhom.MaNhom == maNhomHienTai)">@nhom.TenNhom</option>
+                    }
+                </select>
+                
+                <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i></button>
+                
+                @if (!string.IsNullOrEmpty(tuKhoa) || maNhomHienTai > 0)
+                {
+                    <a href="/admin/sanPham" class="btn btn-secondary" title="Xóa bộ lọc"><i class="bi bi-x-lg"></i></a>
+                }
+            </form>
+            
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalThem">
+                <i class="bi bi-plus-circle me-1"></i> Thêm sản phẩm
+            </button>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(tuKhoa) || maNhomHienTai > 0)
+    {
+        <div class="alert alert-info m-3 py-2">
+            <i class="bi bi-info-circle me-1"></i> Đang lọc: 
+            @if (!string.IsNullOrEmpty(tuKhoa))
+            {
+                <span>Tên chứa "<strong>@tuKhoa</strong>"</span>
+            }
+            @if (maNhomHienTai > 0)
+            {
+                var nhom = danhSachNhom.FirstOrDefault(n => n.MaNhom == maNhomHienTai);
+                <span> | Nhóm: <strong>@nhom?.TenNhom</strong></span>
+            }
+            - Tìm thấy <strong>@(Model?.Count() ?? 0)</strong> sản phẩm.
+        </div>
+    }
+
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle text-center mb-0" id="productTable">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Mã</th>
+                        <th>Ảnh</th>
+                        <th>Tên</th>
+                        <th>Nhóm</th>
+                        <th>SL</th>
+                        <th>Giá</th>
+                        <th>Hot</th>
+                        <th>Chức năng</th>
+                    </tr>
+                </thead>
+                <tbody id="productTableBody">
+                    @if (Model == null || !Model.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center py-5 text-muted">Không tìm thấy sản phẩm nào phù hợp.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var sp in Model)
+                        {
+                            <tr class="product-row">
+                                <td>@sp.MaSanPham</td>
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(sp.Anh))
+                                    {
+                                        <img src="@sp.Anh" class="img-thumbnail" style="width:50px; height:50px; object-fit:contain;" />
+                                    }
+                                </td>
+                                <td class="text-start fw-bold">@sp.TenSanPham</td>
+                                <td>@sp.TenNhom</td>
+                                <td>@sp.SoLuong</td>
+                                <td class="text-end text-danger fw-bold">@sp.DonGia.ToString("N0")</td>
+                                <td><span class="badge @(sp.LaHot ? "bg-danger" : "bg-secondary")">@(sp.LaHot ? "Hot" : "Thường")</span></td>
+                                <td>
+                                    <button type="button" class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#modalSua_@sp.MaSanPham">
+                                        <i class="bi bi-pencil-square"></i> Sửa
+                                    </button>
+                                    <form action="/admin/sanPham/Delete/@sp.MaSanPham" method="post" class="d-inline" onsubmit="return confirm('Xóa?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i> Xóa</button>
+                                    </form>
+                                </td>
+                            </tr>
+
+                            <div class="modal fade" id="modalSua_@sp.MaSanPham" tabindex="-1">
+                                <div class="modal-dialog modal-lg modal-dialog-centered">
+                                    <div class="modal-content">
+                                        <form method="post" action="/admin/sanPham/Edit/@sp.MaSanPham" enctype="multipart/form-data" class="form-sua">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="AnhCu" value="@sp.Anh" />
+                                            <div class="modal-header bg-warning">
+                                                <h5 class="modal-title">Sửa sản phẩm</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <div class="row g-3">
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-bold">Nhóm sản phẩm</label>
+                                                        <select name="MaNhom" class="form-select" required>
+                                                            @foreach (var nhom in danhSachNhom)
+                                                            {
+                                                                <option value="@nhom.MaNhom" selected="@(nhom.MaNhom == sp.MaNhom)">@nhom.TenNhom</option>
+                                                            }
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-bold">Tên sản phẩm</label>
+                                                        <input name="TenSanPham" value="@sp.TenSanPham" class="form-control" required />
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-bold">Số lượng</label>
+                                                        <input name="SoLuong" value="@sp.SoLuong" type="number" class="form-control" required />
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-bold">Đơn giá</label>
+                                                        <input name="DonGia" value="@sp.DonGia.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)" type="number" class="form-control" step="any" required />
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <label class="form-label fw-bold">Ảnh mới (Bỏ trống nếu giữ nguyên)</label>
+                                                        <input type="file" name="fileAnh" class="form-control" accept="image/*" />
+                                                        @if (!string.IsNullOrWhiteSpace(sp.Anh))
+                                                        {
+                                                            <img src="@sp.Anh" class="img-thumbnail mt-2" style="width:80px;height:80px;object-fit:contain;" />
+                                                        }
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-bold d-block">Hàng Hot</label>
+                                                        <div class="form-check mt-2">
+                                                            <input class="form-check-input" type="checkbox" name="LaHot" value="true" id="suaHot_@sp.MaSanPham" @(sp.LaHot ? "checked" : "") />
+                                                            <label class="form-check-label fw-bold" for="suaHot_@sp.MaSanPham">Sản phẩm Hot</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <label class="form-label fw-bold">Mô tả</label>
+                                                        <input type="hidden" name="MoTa" id="inputMoTaSua_@sp.MaSanPham" value="@sp.MoTa" />
+                                                        <div id="editorSua_@sp.MaSanPham" style="height: 150px;"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                                                <button type="submit" class="btn btn-warning">Cập nhật</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <div class="text-muted">Tổng số: <strong>@(Model?.Count() ?? 0)</strong> sản phẩm</div>
+            <nav><ul class="pagination mb-0" id="pagination"></ul></nav>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalThem" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <form method="post" action="/admin/sanPham/Create" enctype="multipart/form-data" id="formThem">
+                @Html.AntiForgeryToken()
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Thêm sản phẩm</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Nhóm sản phẩm</label>
+                            <select name="MaNhom" class="form-select" required>
+                                <option value="">-- Chọn nhóm --</option>
+                                @foreach (var nhom in danhSachNhom)
+                                {
+                                    <option value="@nhom.MaNhom">@nhom.TenNhom</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Tên sản phẩm</label>
+                            <input name="TenSanPham" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Số lượng</label>
+                            <input name="SoLuong" type="number" class="form-control" value="0" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Đơn giá</label>
+                            <input name="DonGia" type="number" class="form-control" value="0" step="any" required />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Ảnh</label>
+                            <input type="file" name="fileAnh" class="form-control" accept="image/*" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold d-block">Hàng Hot</label>
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" name="LaHot" value="true" id="themHot" />
+                                <label class="form-check-label fw-bold" for="themHot">Sản phẩm Hot</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Mô tả</label>
+                            <input type="hidden" name="MoTa" id="inputMoTaThem" />
+                            <div id="editorThem" style="height: 150px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script type="application/json" id="admin-product-data">
+    @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(sp => new
+    {
+        sp.MaSanPham,
+        sp.TenSanPham,
+        sp.Anh,
+        sp.DonGia,
+        sp.TenNhom,
+        sp.LaHot,
+        sp.SoLuong
+    })))
+</script>
+
+@section Scripts {
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    <script src="~/js/admin/sanpham.js" asp-append-version="true"></script>
+}

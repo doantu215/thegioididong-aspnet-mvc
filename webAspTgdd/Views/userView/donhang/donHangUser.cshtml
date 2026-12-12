@@ -1,0 +1,160 @@
+@model List<webAspTgdd.Models.donhang.donHangModel>
+@{
+    ViewData["Title"] = "Đơn hàng của tôi";
+    Layout = "~/Views/userView/layout/layoutusser.cshtml";
+    Func<decimal, string> FormatGia = (gia) => gia.ToString("N0").Replace(",", ".");
+}
+
+<style>
+    .order-card { background: #fff; border: 1px solid #eef0f2; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    
+    .status-badge { padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+    .status-cho { background: #fff3cd; color: #856404; }
+    .status-dong-hang { background: #cce5ff; color: #004085; }
+    .status-dang-giao { background: #d1ecf1; color: #0c5460; }
+    .status-da-giao { background: #d4edda; color: #155724; }
+    .status-huy { background: #f8d7da; color: #721c24; }
+    
+    .order-header { border-bottom: 1px dashed #e0e0e0; padding-bottom: 16px; margin-bottom: 16px; }
+    .order-body { padding: 0 4px; }
+    
+    .info-label { font-size: 13px; color: #888; margin-bottom: 4px; }
+    .info-value { font-weight: 500; color: #333; font-size: 15px; }
+    
+    .total-price { font-size: 22px; font-weight: 700; color: #e74c3c; }
+    
+    .btn-detail { border-radius: 8px; padding: 8px 20px; font-weight: 600; }
+    
+    .btn-huy { 
+        border-radius: 8px; 
+        padding: 8px 16px; 
+        font-weight: 600; 
+        border: 1px solid #dc3545; 
+        color: #fff !important; 
+        background-color: #dc3545 !important; 
+    }
+
+    .btn-continue-custom {
+        background-color: #fff !important;
+        color: #0d6efd !important;
+        border: 1px solid #0d6efd !important;
+        transition: none !important;
+    }
+    .btn-continue-custom:hover {
+        background-color: #fff !important;
+        color: #0d6efd !important;
+        border: 1px solid #0d6efd !important;
+    }
+    
+    .btn { transition: none !important; }
+</style>
+
+<main class="container py-4" style="min-height: 60vh;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold m-0"><i class="bi bi-bag-check me-2 text-primary"></i> Đơn hàng của tôi</h3>
+        <a href="/san-pham" class="btn btn-continue-custom fw-semibold" style="border-radius: 8px;">
+            <i class="bi bi-cart-plus me-1"></i> Tiếp tục mua sắm
+        </a>
+    </div>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="text-center py-5 bg-white rounded-3 border">
+            <i class="bi bi-box-open text-secondary mb-3" style="font-size: 4rem;"></i>
+            <h4 class="fw-bold text-dark">Bạn chưa có đơn hàng nào</h4>
+            <p class="text-muted mb-4">Hãy dạo quanh cửa hàng để chọn cho mình những sản phẩm ưng ý nhất nhé!</p>
+            <a href="/san-pham" class="btn btn-primary px-4 py-2" style="border-radius: 8px; font-weight: 600;">Mua sắm ngay</a>
+        </div>
+    }
+    else
+    {
+        <div class="row" id="order-list">
+            @foreach (var item in Model)
+            {
+                <div class="col-12 mb-4" id="order-@item.MaDonHang">
+                    <div class="order-card">
+                        <div class="order-header d-flex justify-content-between align-items-center flex-wrap gap-3 p-4">
+                            <div>
+                                <span class="fw-bold fs-5 text-dark me-3">Đơn hàng #@item.MaDonHang</span>
+                                <span class="text-muted" style="font-size: 14px;">
+                                    <i class="bi bi-clock me-1"></i> @item.NgayDat.ToString("dd/MM/yyyy HH:mm")
+                                </span>
+                            </div>
+                            
+                            @{
+                                string statusClass = item.TrangThai switch
+                                {
+                                    "cho_xac_nhan" => "status-cho",
+                                    "dang_dong_hang" => "status-dong-hang",
+                                    "dang_giao" => "status-dang-giao",
+                                    "da_giao" => "status-da-giao",
+                                    _ => "status-huy"
+                                };
+                                string statusText = item.TrangThai switch
+                                {
+                                    "cho_xac_nhan" => "Chờ xác nhận",
+                                    "dang_dong_hang" => "Đang đóng hàng",
+                                    "dang_giao" => "Đang giao hàng",
+                                    "da_giao" => "Giao hàng thành công",
+                                    _ => "Đã hủy"
+                                };
+                            }
+                            <span class="status-badge @statusClass">@statusText</span>
+                        </div>
+                        
+                        <div class="order-body p-4 pt-0">
+                            <div class="row align-items-center">
+                                <div class="col-md-8 mb-3 mb-md-0">
+                                    <div class="row">
+                                        <div class="col-sm-6 mb-2">
+                                            <div class="info-label">Người nhận</div>
+                                            <div class="info-value">@item.NguoiNhan - @item.SoDienThoai</div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="info-label">Địa chỉ giao hàng</div>
+                                            <div class="info-value"><i class="bi bi-geo-alt text-muted me-1"></i> @item.DiaChi</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 text-md-end">
+                                    <div class="info-label mb-1">Tổng thanh toán</div>
+                                    <div class="total-price mb-3">@FormatGia(item.TongThanhToan)đ</div>
+                                    
+                                    <div class="d-flex justify-content-md-end align-items-center gap-2">
+                                        <a href="/tai-khoan/chi-tiet-don-hang/@item.MaDonHang" class="btn btn-primary btn-detail">
+                                            Xem chi tiết
+                                        </a>
+                                        
+                                        @if (item.TrangThai == "cho_xac_nhan")
+                                        {
+                                            <button type="button" class="btn btn-huy" onclick="huyDonHang(@item.MaDonHang)">
+                                                Hủy đơn
+                                            </button>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</main>
+
+<script type="application/json" id="user-order-data">
+    @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(item => new
+    {
+        item.MaDonHang,
+        item.NgayDat,
+        item.TrangThai,
+        item.NguoiNhan,
+        item.SoDienThoai,
+        item.DiaChi,
+        item.TongThanhToan
+    })))
+</script>
+
+@section Scripts {
+    <script src="~/js/user/donhang.js" asp-append-version="true"></script>
+}

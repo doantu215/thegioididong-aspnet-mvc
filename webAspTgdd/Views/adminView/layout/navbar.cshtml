@@ -1,0 +1,122 @@
+@using Microsoft.AspNetCore.Http
+@{
+    var currentPath = Context.Request.Path.Value?.ToLowerInvariant() ?? "";
+    
+    var quyen = Context.Session.GetString("Admin_Quyen") ?? "";
+    bool isFull = quyen == "full";
+    bool has(string q) => isFull || quyen.Split(',', StringSplitOptions.RemoveEmptyEntries).Contains(q);
+    
+    var isTrangChu = currentPath == "/admin" || currentPath == "/admin/";
+    var isThongKe = currentPath.StartsWith("/admin/thongkeadmin") || currentPath.StartsWith("/admin/thong-ke");
+    var isNhomSanPham = currentPath.StartsWith("/admin/nhomsanpham");
+    var isSanPham = currentPath.StartsWith("/admin/sanpham");
+    var isDonHang = currentPath.StartsWith("/admin/donhangadmin") || currentPath.StartsWith("/admin/don-hang");
+    var isKhachHang = currentPath.StartsWith("/admin/khachhang");
+    var isNhanVien = currentPath.StartsWith("/admin/nhanvien");
+    var isTinTuc = currentPath.StartsWith("/admin/tintucadmin") || currentPath.StartsWith("/admin/tintuc");
+    var isLienHe = currentPath.StartsWith("/admin/lienheadmin") || currentPath.StartsWith("/admin/lien-he");
+    var isTaiKhoan = currentPath.StartsWith("/admin/taikhoanadmin") || currentPath.StartsWith("/admin/quanlytaikhoan");
+}
+
+<style>
+    .sidebar { width: 250px; min-height: 100vh; background: #212529; position: fixed; top: 0; left: 0; color: white; z-index: 1000; overflow-y: auto; }
+    .sidebar .brand { padding: 22px 15px; font-size: 21px; font-weight: bold; text-align: center; border-bottom: 1px solid #41464b; color: white; text-decoration: none; display: block; }
+    .sidebar-menu a { display: flex; align-items: center; gap: 10px; color: #ced4da; text-decoration: none; padding: 14px 20px; transition: .2s; }
+    .sidebar-menu a:hover { background: #2c3034; color: white; }
+    .sidebar-menu a.active { background: #0d6efd; color: white; }
+
+    @@media (max-width: 768px) {
+        .sidebar { width: 70px; }
+        .sidebar .brand { font-size: 12px; padding: 18px 2px; }
+        .sidebar-menu a { justify-content: center; padding: 15px 5px; font-size: 0; }
+        .sidebar-menu a i { font-size: 20px; margin: 0; }
+    }
+</style>
+
+<aside class="sidebar">
+    <a href="/admin" class="brand">
+        <i class="bi bi-shop"></i> TGDD ADMIN
+    </a>
+
+    <nav class="sidebar-menu mt-3">
+        @if (isFull)
+        {
+            <a href="/admin" class="@(isTrangChu ? "active" : "")">
+                <i class="bi bi-speedometer2"></i>
+                <span>Trang chủ</span>
+            </a>
+        }
+
+        @if (has("thongke"))
+        {
+            <a href="/admin/thongKeAdmin" class="@(isThongKe ? "active" : "")">
+                <i class="bi bi-bar-chart-line"></i>
+                <span>Thống kê</span>
+            </a>
+        }
+
+        @if (has("nhomsanpham"))
+        {
+            <a href="/admin/nhomSanPham" class="@(isNhomSanPham ? "active" : "")">
+                <i class="bi bi-collection"></i>
+                <span>Nhóm sản phẩm</span>
+            </a>
+        }
+
+        @if (has("sanpham"))
+        {
+            <a href="/admin/sanPham" class="@(isSanPham ? "active" : "")">
+                <i class="bi bi-phone"></i>
+                <span>Sản phẩm</span>
+            </a>
+        }
+
+        @if (has("donhang"))
+        {
+            <a href="/admin/donHangAdmin" class="@(isDonHang ? "active" : "")">
+                <i class="bi bi-receipt"></i>
+                <span>Quản lý Đơn hàng</span>
+            </a>
+        }
+
+        @if (has("khachhang"))
+        {
+            <a href="/admin/khachhang" class="@(isKhachHang ? "active" : "")">
+                <i class="bi bi-people"></i>
+                <span>Khách hàng</span>
+            </a>
+        }
+
+        @if (has("nhanvien"))
+        {
+            <a href="/admin/nhanVien" class="@(isNhanVien ? "active" : "")">
+                <i class="bi bi-person-badge"></i>
+                <span>Nhân viên</span>
+            </a>
+        }
+
+        @if (has("tintuc"))
+        {
+            <a href="/admin/tinTucAdmin" class="@(isTinTuc ? "active" : "")">
+                <i class="bi bi-newspaper"></i>
+                <span>Tin tức</span>
+            </a>
+        }
+
+        @if (has("lienhe"))
+        {
+            <a href="/admin/lienHeAdmin" class="@(isLienHe ? "active" : "")">
+                <i class="bi bi-envelope-paper"></i>
+                <span>Quản lý Liên hệ</span>
+            </a>
+        }
+
+        @if (isFull)
+        {
+            <a href="/admin/taiKhoanAdmin" class="@(isTaiKhoan ? "active" : "")">
+                <i class="bi bi-person-gear"></i>
+                <span>Tài khoản</span>
+            </a>
+        }
+    </nav>
+</aside>

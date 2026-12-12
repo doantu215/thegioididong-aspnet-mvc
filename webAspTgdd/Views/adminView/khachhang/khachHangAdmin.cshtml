@@ -1,0 +1,186 @@
+@model List<webAspTgdd.Models.taiKhoanUserModel>
+@{
+    ViewData["Title"] = "Quản lý Khách hàng";
+    Layout = "~/Views/adminView/layout/layoutadmin.cshtml";
+    string tuKhoa = ViewBag.TuKhoa ?? "";
+}
+
+<style>
+    .table-hover > tbody > tr:hover > * { --bs-table-accent-bg: transparent !important; }
+    .btn { transition: none !important; box-shadow: none !important; }
+    .btn-xem-don { background-color: #0d6efd !important; color: #fff !important; border: 1px solid #0d6efd !important; }
+    .btn-xem-chi-tiet { background-color: #0dcaf0 !important; color: #000 !important; border: 1px solid #0dcaf0 !important; }
+    .status-badge { padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-block; }
+    .status-cho { background: #fff3cd; color: #856404; }
+    .status-dong-hang { background: #cce5ff; color: #004085; }
+    .status-dang-giao { background: #d1ecf1; color: #0c5460; }
+    .status-da-giao { background: #d4edda; color: #155724; }
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <h3 class="fw-bold m-0"><i class="bi bi-people-fill me-2"></i> Quản lý Khách hàng</h3>
+    
+    <form method="get" action="/admin/khachhang" class="d-flex gap-2" style="max-width: 420px; width: 100%;">
+        <input type="text" name="tuKhoa" value="@tuKhoa" class="form-control" 
+               placeholder="Tìm theo Mã KH, Tên, SĐT..." autocomplete="off" />
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-search"></i>
+        </button>
+        @if (!string.IsNullOrEmpty(tuKhoa))
+        {
+            <a href="/admin/khachhang" class="btn btn-secondary" title="Xóa bộ lọc">
+                <i class="bi bi-x-lg"></i>
+            </a>
+        }
+    </form>
+</div>
+
+@if (!string.IsNullOrEmpty(tuKhoa))
+{
+    <div class="alert alert-info py-2">
+        <i class="bi bi-info-circle me-1"></i> Đang tìm kiếm theo từ khóa: <strong>@tuKhoa</strong>. 
+        Tìm thấy <strong>@Model.Count</strong> khách hàng.
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="card shadow-sm border rounded-3">
+            <div class="card-header bg-light py-3">
+                <h5 class="m-0 fw-bold text-dark">Danh sách tài khoản</h5>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                    <tr>
+                        <th class="py-3 px-4">Mã KH</th>
+                        <th class="py-3">Họ Tên</th>
+                        <th class="py-3">Email / SĐT</th>
+                        <th class="py-3">Địa chỉ</th>
+                        <th class="py-3 text-center">Thao tác</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @if (Model.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted">Không tìm thấy khách hàng nào phù hợp.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="px-4 fw-bold">#@item.MaUser</td>
+                                <td>
+                                    <div class="fw-semibold text-dark">@(string.IsNullOrEmpty(item.HoTen) ? item.TenDangNhap : item.HoTen)</div>
+                                    <div class="text-muted small">Tài khoản: @item.TenDangNhap</div>
+                                </td>
+                                <td>
+                                    <div class="small text-dark"><i class="bi bi-envelope me-1"></i>@item.Email</div>
+                                    <div class="small text-muted"><i class="bi bi-telephone me-1"></i>@(string.IsNullOrEmpty(item.SDT) ? "Chưa cập nhật" : item.SDT)</div>
+                                </td>
+                                <td class="text-muted small">@(string.IsNullOrEmpty(item.DiaChi) ? "Chưa cập nhật" : item.DiaChi)</td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-xem-don fw-semibold" onclick="xemDonHang(@item.MaUser, '@(string.IsNullOrEmpty(item.HoTen) ? item.TenDangNhap : item.HoTen)')">
+                                        <i class="bi bi-cart-check"></i> Xem Đơn hàng
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12" id="khungDonHang" style="display: none;">
+        <div class="card shadow-sm border rounded-3 border-start border-4 border-primary">
+            <div class="card-header bg-light py-3 d-flex justify-content-between align-items-center">
+                <h5 class="m-0 fw-bold text-success">
+                    <i class="bi bi-receipt me-1"></i> Đơn hàng của khách: <span id="tenKhachHang"></span>
+                </h5>
+                <button type="button" class="btn-close" onclick="document.getElementById('khungDonHang').style.display = 'none'"></button>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                    <tr>
+                        <th class="py-3 px-4">Mã Đơn</th>
+                        <th class="py-3">Ngày Đặt</th>
+                        <th class="py-3">Tổng Tiền</th>
+                        <th class="py-3">Trạng thái</th>
+                        <th class="py-3 text-center">Thao tác</th>
+                    </tr>
+                    </thead>
+                    <tbody id="bodyDonHang"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalChiTietDonHang" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border shadow">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title fw-bold"><i class="bi bi-receipt me-2"></i> Chi tiết đơn hàng <span id="modalMaDon"></span></h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-person-lines-fill me-2"></i> Thông tin nhận hàng</h6>
+                        <div class="mb-1"><strong>Người nhận:</strong> <span id="modalNguoiNhan"></span></div>
+                        <div class="mb-1"><strong>Điện thoại:</strong> <span id="modalSDT"></span></div>
+                        <div class="mb-1"><strong>Địa chỉ:</strong> <span id="modalDiaChi"></span></div>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-credit-card me-2"></i> Thanh toán</h6>
+                        <div class="mb-1"><strong>Phương thức:</strong> <span id="modalPTTT"></span></div>
+                        <div class="mb-1"><strong>Ngày đặt:</strong> <span id="modalNgayDat"></span></div>
+                        <div class="mb-1"><strong>Trạng thái:</strong> <span id="modalTrangThai"></span></div>
+                    </div>
+                </div>
+                <h6 class="fw-bold text-primary mb-3"><i class="bi bi-box-seam me-2"></i> Sản phẩm</h6>
+                <div class="table-responsive border rounded">
+                    <table class="table align-middle mb-0">
+                        <thead class="table-light">
+                        <tr>
+                            <th class="py-2 px-3">Sản phẩm</th>
+                            <th class="py-2 text-center">SL</th>
+                            <th class="py-2 text-end px-3">Thành tiền</th>
+                        </tr>
+                        </thead>
+                        <tbody id="modalDanhSachSP"></tbody>
+                    </table>
+                </div>
+                <div class="row justify-content-end mt-3">
+                    <div class="col-md-6">
+                        <div class="d-flex justify-content-between mb-1"><span>Tạm tính:</span><span class="fw-semibold" id="modalTamTinh"></span></div>
+                        <div class="d-flex justify-content-between mb-2"><span>Phí ship:</span><span class="fw-semibold" id="modalPhiShip"></span></div>
+                        <div class="d-flex justify-content-between border-top pt-2"><span class="fw-bold">Tổng cộng:</span><span class="fs-5 fw-bold text-danger" id="modalTongCong"></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="application/json" id="admin-customer-data">
+    @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(u => new
+    {
+        u.MaUser,
+        u.HoTen,
+        u.TenDangNhap,
+        u.Email,
+        u.SDT,
+        u.DiaChi
+    })))
+</script>
+
+@section Scripts {
+    <script src="~/js/admin/khachhang.js" asp-append-version="true"></script>
+}

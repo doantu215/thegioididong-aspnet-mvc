@@ -1,0 +1,633 @@
+{
+  "Files": [
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/css/site.css",
+      "PackagePath": "staticwebassets/css/site.css"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/favicon.ico",
+      "PackagePath": "staticwebassets/favicon.ico"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/026eb6171542496898f46c243d5182d4.webp",
+      "PackagePath": "staticwebassets/images/026eb6171542496898f46c243d5182d4.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/05beffd5e9d644ceaca8f385850cbb9b.webp",
+      "PackagePath": "staticwebassets/images/05beffd5e9d644ceaca8f385850cbb9b.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/05ececf21c034d809980f1dafa0638ac.png",
+      "PackagePath": "staticwebassets/images/05ececf21c034d809980f1dafa0638ac.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/0dbe8b6fc353450ca733f046bc9733d8.png",
+      "PackagePath": "staticwebassets/images/0dbe8b6fc353450ca733f046bc9733d8.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/12988d9ecaef48ed90f05b0f4af36d04.mov",
+      "PackagePath": "staticwebassets/images/12988d9ecaef48ed90f05b0f4af36d04.mov"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/130d6861438049588e3be0e6339e7b17.mov",
+      "PackagePath": "staticwebassets/images/130d6861438049588e3be0e6339e7b17.mov"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/1421cde8e530454fae5e8893e4704f6b.png",
+      "PackagePath": "staticwebassets/images/1421cde8e530454fae5e8893e4704f6b.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/171dafb28e794da4b383363a2c74f9a7.webp",
+      "PackagePath": "staticwebassets/images/171dafb28e794da4b383363a2c74f9a7.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/17faa48ac967401ca7b925859643e229.png",
+      "PackagePath": "staticwebassets/images/17faa48ac967401ca7b925859643e229.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/198ddbdcb07a4c2f81c5cc1b5b5c39cf.mp4",
+      "PackagePath": "staticwebassets/images/198ddbdcb07a4c2f81c5cc1b5b5c39cf.mp4"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/1a8bcf282e3b46548384a24023364691.png",
+      "PackagePath": "staticwebassets/images/1a8bcf282e3b46548384a24023364691.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/1cab3523ddd742e4b3b6996b61ba4c97.webp",
+      "PackagePath": "staticwebassets/images/1cab3523ddd742e4b3b6996b61ba4c97.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/1dbe72d6d0cc4715ac7ceca305028d01.mov",
+      "PackagePath": "staticwebassets/images/1dbe72d6d0cc4715ac7ceca305028d01.mov"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/1e5c64aba0584604bf0a38bf641cde0f.webp",
+      "PackagePath": "staticwebassets/images/1e5c64aba0584604bf0a38bf641cde0f.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/209dce6166694760bca081e81146ec34.webp",
+      "PackagePath": "staticwebassets/images/209dce6166694760bca081e81146ec34.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/237e350d4cf049a8b75b129910891e22.webp",
+      "PackagePath": "staticwebassets/images/237e350d4cf049a8b75b129910891e22.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/291ef612c76b4b4b8c3b2ebd704204e0.jpg",
+      "PackagePath": "staticwebassets/images/291ef612c76b4b4b8c3b2ebd704204e0.jpg"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/2cd705297c494845967751226b2dc12a.webp",
+      "PackagePath": "staticwebassets/images/2cd705297c494845967751226b2dc12a.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/31250a2cd2c74473ab1c8930706e0e66.webp",
+      "PackagePath": "staticwebassets/images/31250a2cd2c74473ab1c8930706e0e66.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/35876897c6cb4e09866962af9577239e.mov",
+      "PackagePath": "staticwebassets/images/35876897c6cb4e09866962af9577239e.mov"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/3666525c2a3d49f8b74154b9a0b3ae74.jpg",
+      "PackagePath": "staticwebassets/images/3666525c2a3d49f8b74154b9a0b3ae74.jpg"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/43d8c553f240471381736369022388bd.png",
+      "PackagePath": "staticwebassets/images/43d8c553f240471381736369022388bd.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/4483fcc4aaf940fa93a5324142cd39ba.png",
+      "PackagePath": "staticwebassets/images/4483fcc4aaf940fa93a5324142cd39ba.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/4ac3c8ee0d414854a6d75dc2517d194b.png",
+      "PackagePath": "staticwebassets/images/4ac3c8ee0d414854a6d75dc2517d194b.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/54e7f846559742babf2d0a236a82c19a.webp",
+      "PackagePath": "staticwebassets/images/54e7f846559742babf2d0a236a82c19a.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/5bacd1d3c92d4a639a7ecbd2951aaba9.mov",
+      "PackagePath": "staticwebassets/images/5bacd1d3c92d4a639a7ecbd2951aaba9.mov"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/5bf3d8190a234d479b826c2f60a39beb.png",
+      "PackagePath": "staticwebassets/images/5bf3d8190a234d479b826c2f60a39beb.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/5c79dabbdd9646d2860f8ef929f77f34.JPG",
+      "PackagePath": "staticwebassets/images/5c79dabbdd9646d2860f8ef929f77f34.JPG"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/6a60548990b145cc9ea74ec724912fad.png",
+      "PackagePath": "staticwebassets/images/6a60548990b145cc9ea74ec724912fad.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/6a86a02057e4435cad5a07593f4492cd.png",
+      "PackagePath": "staticwebassets/images/6a86a02057e4435cad5a07593f4492cd.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/6ff9acfebaca434c89d3a645c0c11fbe.mp4",
+      "PackagePath": "staticwebassets/images/6ff9acfebaca434c89d3a645c0c11fbe.mp4"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/7225bbe0243d4a67841fa0f9bbacd6e1.png",
+      "PackagePath": "staticwebassets/images/7225bbe0243d4a67841fa0f9bbacd6e1.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/73c0840c35674d39ab352498af7276e0.webp",
+      "PackagePath": "staticwebassets/images/73c0840c35674d39ab352498af7276e0.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/754feaaf2d1244bab0ed0ebf1180878e.webp",
+      "PackagePath": "staticwebassets/images/754feaaf2d1244bab0ed0ebf1180878e.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/7a4103e0219444cd90f450c969c89a01.webp",
+      "PackagePath": "staticwebassets/images/7a4103e0219444cd90f450c969c89a01.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/7a7cde9a270a4144806470f134f16455.mov",
+      "PackagePath": "staticwebassets/images/7a7cde9a270a4144806470f134f16455.mov"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/7b3fc2e8375841fdaaa68115a2fe46d1.mov",
+      "PackagePath": "staticwebassets/images/7b3fc2e8375841fdaaa68115a2fe46d1.mov"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/7f7c666e6f4945e08cfa9b7421f0979a.mov",
+      "PackagePath": "staticwebassets/images/7f7c666e6f4945e08cfa9b7421f0979a.mov"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/84da2bce805c44299d9ce9b2d77b20c0.jpg",
+      "PackagePath": "staticwebassets/images/84da2bce805c44299d9ce9b2d77b20c0.jpg"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/86aad706d6294e909b8c895261b98e1c.webp",
+      "PackagePath": "staticwebassets/images/86aad706d6294e909b8c895261b98e1c.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/88bb9fd3b3034d0ca4e3ee393c05ddc3.webp",
+      "PackagePath": "staticwebassets/images/88bb9fd3b3034d0ca4e3ee393c05ddc3.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/898f223e58e34496aadf2e79d0e20199.png",
+      "PackagePath": "staticwebassets/images/898f223e58e34496aadf2e79d0e20199.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/89dcc870ff784214bc6c36546330b969.png",
+      "PackagePath": "staticwebassets/images/89dcc870ff784214bc6c36546330b969.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/8a8b8289f431403383cd318aa583f7bd.webp",
+      "PackagePath": "staticwebassets/images/8a8b8289f431403383cd318aa583f7bd.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/8c70b6aabb1a40bd852b54cfab250ad8.jpg",
+      "PackagePath": "staticwebassets/images/8c70b6aabb1a40bd852b54cfab250ad8.jpg"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/8f0f309b6ce443a68a9487a72cfbeccb.png",
+      "PackagePath": "staticwebassets/images/8f0f309b6ce443a68a9487a72cfbeccb.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/95fff136b3e54bf095bfbf9c68642ca9.mov",
+      "PackagePath": "staticwebassets/images/95fff136b3e54bf095bfbf9c68642ca9.mov"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/990de99eb22445308b376da3c449fa55.mp4",
+      "PackagePath": "staticwebassets/images/990de99eb22445308b376da3c449fa55.mp4"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/9c867dc3557c46879b18addd08edd3eb.webp",
+      "PackagePath": "staticwebassets/images/9c867dc3557c46879b18addd08edd3eb.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/9ea4be6e63d24bb3adf301bbdea2bc79.png",
+      "PackagePath": "staticwebassets/images/9ea4be6e63d24bb3adf301bbdea2bc79.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/a104c3c315e54a46919a419c0fbf8563.mp4",
+      "PackagePath": "staticwebassets/images/a104c3c315e54a46919a419c0fbf8563.mp4"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/a184e105c92e4a09b7b7c62502b78755.png",
+      "PackagePath": "staticwebassets/images/a184e105c92e4a09b7b7c62502b78755.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/a921a0d0a517424d80caf5c15cbc4d40.webp",
+      "PackagePath": "staticwebassets/images/a921a0d0a517424d80caf5c15cbc4d40.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/a95f2d1c79d6456f96f87b1d4493befe.png",
+      "PackagePath": "staticwebassets/images/a95f2d1c79d6456f96f87b1d4493befe.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/aa08af59a1444f389ec0c5c210333bf6.webp",
+      "PackagePath": "staticwebassets/images/aa08af59a1444f389ec0c5c210333bf6.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/ae0476b9d2814f31a0f5c54e773f532e.png",
+      "PackagePath": "staticwebassets/images/ae0476b9d2814f31a0f5c54e773f532e.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/b49a9359f20e4bd2be168372e7766d10.png",
+      "PackagePath": "staticwebassets/images/b49a9359f20e4bd2be168372e7766d10.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/bb1d2fbf931e45fdaf18cfdfd8a791c5.webp",
+      "PackagePath": "staticwebassets/images/bb1d2fbf931e45fdaf18cfdfd8a791c5.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/bca2d3b314b640e5b5aee5f7d1a6faab.jpeg",
+      "PackagePath": "staticwebassets/images/bca2d3b314b640e5b5aee5f7d1a6faab.jpeg"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/bccf149162634d2eb85d4caa271f23a4.webp",
+      "PackagePath": "staticwebassets/images/bccf149162634d2eb85d4caa271f23a4.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/bf0e242f626d4c408016c98f5fae1d4e.png",
+      "PackagePath": "staticwebassets/images/bf0e242f626d4c408016c98f5fae1d4e.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/bf886412cbee41b3b53c684908bfde58.png",
+      "PackagePath": "staticwebassets/images/bf886412cbee41b3b53c684908bfde58.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/c19a9f96e38340dc9d48a6405c35260a.png",
+      "PackagePath": "staticwebassets/images/c19a9f96e38340dc9d48a6405c35260a.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/c26afd390a9f433887cd091f5b539874.png",
+      "PackagePath": "staticwebassets/images/c26afd390a9f433887cd091f5b539874.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/c4d801974c7648aa834b71d6a7ca18d9.webp",
+      "PackagePath": "staticwebassets/images/c4d801974c7648aa834b71d6a7ca18d9.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/c753fd2dd12b4dbbb8194a08f6346c86.mp4",
+      "PackagePath": "staticwebassets/images/c753fd2dd12b4dbbb8194a08f6346c86.mp4"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/cada6a4bc4784c15b52dd8bb07a713fe.jpg",
+      "PackagePath": "staticwebassets/images/cada6a4bc4784c15b52dd8bb07a713fe.jpg"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/cb5b57e4742c4aba96802616d4dd22e5.webp",
+      "PackagePath": "staticwebassets/images/cb5b57e4742c4aba96802616d4dd22e5.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/d092a1d49fde45e1a7b1316be7605717.jpeg",
+      "PackagePath": "staticwebassets/images/d092a1d49fde45e1a7b1316be7605717.jpeg"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/d505dbda302e49a8930ade64e0d91563.png",
+      "PackagePath": "staticwebassets/images/d505dbda302e49a8930ade64e0d91563.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/e27d519670a2427794433772c68ad2ea.mov",
+      "PackagePath": "staticwebassets/images/e27d519670a2427794433772c68ad2ea.mov"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/ee3680a3b33948f0a00e2f1838f00d64.jpg",
+      "PackagePath": "staticwebassets/images/ee3680a3b33948f0a00e2f1838f00d64.jpg"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/f1d7002631a6486698889a1c970ad3b8.JPG",
+      "PackagePath": "staticwebassets/images/f1d7002631a6486698889a1c970ad3b8.JPG"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/f2aa6ed066a949d2b28439a9616757a3.jpg",
+      "PackagePath": "staticwebassets/images/f2aa6ed066a949d2b28439a9616757a3.jpg"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/f8a8511f43d94e939f80afe2680cf498.webp",
+      "PackagePath": "staticwebassets/images/f8a8511f43d94e939f80afe2680cf498.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/f967632fcd3b4047b1c71c9898f7a5af.png",
+      "PackagePath": "staticwebassets/images/f967632fcd3b4047b1c71c9898f7a5af.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/fa431dde847b48a09f0851689be59a40.webp",
+      "PackagePath": "staticwebassets/images/fa431dde847b48a09f0851689be59a40.webp"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/fd9431bd3f6b4080b708d9dd907007ae.png",
+      "PackagePath": "staticwebassets/images/fd9431bd3f6b4080b708d9dd907007ae.png"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/admin/chat.js",
+      "PackagePath": "staticwebassets/js/admin/chat.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/admin/donhang.js",
+      "PackagePath": "staticwebassets/js/admin/donhang.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/admin/khachhang.js",
+      "PackagePath": "staticwebassets/js/admin/khachhang.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/admin/lienhe.js",
+      "PackagePath": "staticwebassets/js/admin/lienhe.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/admin/permission.js",
+      "PackagePath": "staticwebassets/js/admin/permission.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/admin/sanpham.js",
+      "PackagePath": "staticwebassets/js/admin/sanpham.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/admin/taikhoan.js",
+      "PackagePath": "staticwebassets/js/admin/taikhoan.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/common.js",
+      "PackagePath": "staticwebassets/js/common.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/site.js",
+      "PackagePath": "staticwebassets/js/site.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/user/chat.js",
+      "PackagePath": "staticwebassets/js/user/chat.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/user/chitietsanpham.js",
+      "PackagePath": "staticwebassets/js/user/chitietsanpham.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/user/donhang.js",
+      "PackagePath": "staticwebassets/js/user/donhang.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/user/lienhe.js",
+      "PackagePath": "staticwebassets/js/user/lienhe.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/user/sanpham.js",
+      "PackagePath": "staticwebassets/js/user/sanpham.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/user/tintuc.js",
+      "PackagePath": "staticwebassets/js/user/tintuc.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/user/trangchu.js",
+      "PackagePath": "staticwebassets/js/user/trangchu.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/LICENSE",
+      "PackagePath": "staticwebassets/lib/bootstrap"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.css"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.css.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.min.css"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.min.css.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.rtl.css"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.rtl.css.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.css"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.css.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.min.css"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.min.css.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.css"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.css.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.min.css"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.min.css.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.css"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.css.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.min.css"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.min.css.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.rtl.css"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.rtl.css.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.rtl.min.css"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.rtl.min.css.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.js",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.bundle.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.js.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.bundle.js.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.js",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.esm.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.js.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.esm.js.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.min.js",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.esm.min.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.min.js.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.esm.min.js.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/js/bootstrap.js",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/js/bootstrap.js.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.js.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/js/bootstrap.min.js",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.min.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/bootstrap/dist/js/bootstrap.min.js.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.min.js.map"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/jquery-validation-unobtrusive/LICENSE.txt",
+      "PackagePath": "staticwebassets/lib/jquery-validation-unobtrusive/LICENSE.txt"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js",
+      "PackagePath": "staticwebassets/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js",
+      "PackagePath": "staticwebassets/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/jquery-validation/LICENSE.md",
+      "PackagePath": "staticwebassets/lib/jquery-validation/LICENSE.md"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/jquery-validation/dist/additional-methods.js",
+      "PackagePath": "staticwebassets/lib/jquery-validation/dist/additional-methods.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/jquery-validation/dist/additional-methods.min.js",
+      "PackagePath": "staticwebassets/lib/jquery-validation/dist/additional-methods.min.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/jquery-validation/dist/jquery.validate.js",
+      "PackagePath": "staticwebassets/lib/jquery-validation/dist/jquery.validate.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/jquery-validation/dist/jquery.validate.min.js",
+      "PackagePath": "staticwebassets/lib/jquery-validation/dist/jquery.validate.min.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/jquery/LICENSE.txt",
+      "PackagePath": "staticwebassets/lib/jquery/LICENSE.txt"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/jquery/dist/jquery.js",
+      "PackagePath": "staticwebassets/lib/jquery/dist/jquery.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/jquery/dist/jquery.min.js",
+      "PackagePath": "staticwebassets/lib/jquery/dist/jquery.min.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/lib/jquery/dist/jquery.min.map",
+      "PackagePath": "staticwebassets/lib/jquery/dist/jquery.min.map"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.build.webAspTgdd.props",
+      "PackagePath": "build\\webAspTgdd.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.webAspTgdd.props",
+      "PackagePath": "buildMultiTargeting\\webAspTgdd.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.webAspTgdd.props",
+      "PackagePath": "buildTransitive\\webAspTgdd.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.webAspTgdd.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

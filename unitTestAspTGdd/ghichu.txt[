@@ -1,0 +1,97 @@
+# ==================================================
+# 1. BUILD - BIÊN DỊCH TOÀN BỘ PROJECT
+# ==================================================
+
+dotnet build
+
+# ==================================================
+# 2. KIỂM THỬ CHỨC NĂNG USER
+# ==================================================
+
+# 2.1. Đăng ký tài khoản
+dotnet test --filter "FullyQualifiedName~DangKy"
+dotnet test --filter "FullyQualifiedName~DangKy" -v detailed
+
+# 2.2. Đăng nhập tài khoản
+dotnet test unitTestAspTGdd/unitTestAspTGdd.csproj --filter "FullyQualifiedName~Test_DangNhap." 
+dotnet test unitTestAspTGdd/unitTestAspTGdd.csproj --filter "FullyQualifiedName~Test_DangNhap." -v detailed
+
+# 2.3. Cập nhật thông tin tài khoản
+dotnet test --filter "FullyQualifiedName~CapNhatThongTin"
+dotnet test --filter "FullyQualifiedName~CapNhatThongTin" -v detailed
+
+# 2.4. Danh sách sản phẩm
+dotnet test --filter "FullyQualifiedName~Test_SanPhamUser"
+dotnet test --filter "FullyQualifiedName~Test_SanPhamUser" -v detailed
+
+# 2.5. Chi tiết sản phẩm
+dotnet test --filter "FullyQualifiedName~Test_ChiTietSanPhamUser"
+dotnet test --filter "FullyQualifiedName~Test_ChiTietSanPhamUser" -v detailed
+
+# 2.6. Tìm kiếm sản phẩm
+dotnet test --filter "FullyQualifiedName~Test_TimKiemSanPhamUser"
+dotnet test --filter "FullyQualifiedName~Test_TimKiemSanPhamUser" -v detailed
+
+# 2.7. Giỏ hàng
+dotnet test --filter "FullyQualifiedName~Test_GioHangUser"
+dotnet test --filter "FullyQualifiedName~Test_GioHangUser" -v detailed
+
+# 2.8. Thanh toán và đặt hàng
+dotnet test --filter "FullyQualifiedName~Test_ThanhToanUser"
+dotnet test --filter "FullyQualifiedName~Test_ThanhToanUser" -v detailed
+
+# 2.9. Chi tiết đơn hàng
+dotnet test --filter "FullyQualifiedName~Test_ChiTietDonHangUser"
+dotnet test unitTestAspTGdd/unitTestAspTGdd.csproj --filter 'FullyQualifiedName~Test_DonHang.' -v detailed
+
+# 2.10. Quản lý đơn hàng User
+dotnet test --filter "FullyQualifiedName~Test_DonHangUser"
+dotnet test --filter "FullyQualifiedName~Test_DonHangUser" -v detailed
+
+
+# ==================================================
+# 3. KIỂM THỬ CHỨC NĂNG ADMIN
+# ==================================================
+
+# 3.1. Đăng nhập Admin
+dotnet test --filter "FullyQualifiedName~DangNhap"
+dotnet test --filter "FullyQualifiedName~DangNhap" -v detailed
+
+# 3.2. Quản lý nhóm sản phẩm
+dotnet test --filter "FullyQualifiedName~NhomSP"
+dotnet test --filter "FullyQualifiedName~NhomSP" -v detailed
+
+# 3.3. Quản lý sản phẩm
+dotnet test --filter "FullyQualifiedName~SanPham"
+dotnet test --filter "FullyQualifiedName~SanPham" -v detailed
+
+# 3.4. Quản lý nhân viên
+dotnet test --filter "FullyQualifiedName~NhanVien"
+dotnet test --filter "FullyQualifiedName~NhanVien" -v detailed
+
+# 3.5. Quản lý khách hàng
+dotnet test --filter "FullyQualifiedName~Test_KhachHangAdmin"
+dotnet test --filter "FullyQualifiedName~Test_KhachHangAdmin" -v detailed
+
+# 3.6. Quản lý đơn hàng
+dotnet test --filter 'FullyQualifiedName~Test_DonHang.'
+dotnet test --filter 'FullyQualifiedName~Test_DonHang.' -v detailed
+
+# 3.7. Quản lý số lượng đơn hàng
+dotnet test --filter "FullyQualifiedName~DonHangSoLuongTests"
+dotnet test --filter "FullyQualifiedName~DonHangSoLuongTests" -v detailed
+
+# 3.8. Phân quyền Admin và User
+dotnet test --filter "FullyQualifiedName~Test_PhanQuyen"
+dotnet test --filter "FullyQualifiedName~Test_PhanQuyen" -v detailed
+
+
+# ==================================================
+# 4. KIỂM THỬ TỔNG THỂ
+# ==================================================
+
+# Chạy toàn bộ Unit Test
+dotnet test
+
+# Chạy toàn bộ Unit Test và hiển thị chi tiết
+dotnet test -v detailed

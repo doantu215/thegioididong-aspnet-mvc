@@ -1,0 +1,146 @@
+@model webAspTgdd.Models.donhang.donHangModel
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng #" + Model.MaDonHang;
+    Layout = "~/Views/userView/layout/layoutusser.cshtml";
+    Func<decimal, string> FormatGia = (gia) => gia.ToString("N0").Replace(",", ".");
+}
+
+<style>
+    .order-detail-card { background: #fff; border: 1px solid #eef0f2; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); overflow: hidden; }
+    .order-detail-header { background: #f8f9fa; border-bottom: 1px dashed #e0e0e0; padding: 20px 24px; }
+    
+    .info-label { font-size: 13px; color: #888; margin-bottom: 4px; display: block; }
+    .info-value { font-weight: 500; color: #333; font-size: 15px; margin-bottom: 16px; }
+    
+    .status-badge { padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+    .status-cho { background: #fff3cd; color: #856404; }
+    .status-dong-hang { background: #cce5ff; color: #004085; }
+    .status-dang-giao { background: #d1ecf1; color: #0c5460; }
+    .status-da-giao { background: #d4edda; color: #155724; }
+    .status-huy { background: #f8d7da; color: #721c24; }
+
+    .product-table th { background: #f8f9fa; font-weight: 600; color: #555; border-bottom: 2px solid #eef0f2; padding: 12px 16px; }
+    .product-table td { padding: 16px; vertical-align: middle; border-bottom: 1px solid #eef0f2; }
+    
+    .total-box { background: #f8f9fa; border-radius: 8px; padding: 20px; margin-top: 20px; }
+    .total-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 15px; color: #555; }
+    .total-row:last-child { margin-bottom: 0; border-top: 1px dashed #ccc; padding-top: 12px; font-size: 18px; font-weight: 700; color: #e74c3c; }
+</style>
+
+<main class="container py-4" style="min-height: 60vh;">
+    <div class="mb-4">
+        <a href="/don-hang" class="text-decoration-none text-muted fw-semibold">
+            <i class="fa-solid fa-arrow-left me-1"></i> Quay lại danh sách đơn hàng
+        </a>
+    </div>
+
+    <div class="order-detail-card mb-4">
+        <div class="order-detail-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h3 class="fw-bold mb-1">Chi tiết đơn hàng #@Model.MaDonHang</h3>
+                <span class="text-muted" style="font-size: 14px;">
+                    <i class="fa-regular fa-clock me-1"></i> Ngày đặt: @Model.NgayDat.ToString("dd/MM/yyyy HH:mm")
+                </span>
+            </div>
+            
+            @{
+                string statusClass = Model.TrangThai switch
+                {
+                    "cho_xac_nhan" => "status-cho",
+                    "dang_dong_hang" => "status-dong-hang",
+                    "dang_giao" => "status-dang-giao",
+                    "da_giao" => "status-da-giao",
+                    _ => "status-huy"
+                };
+                string statusText = Model.TrangThai switch
+                {
+                    "cho_xac_nhan" => "Chờ xác nhận",
+                    "dang_dong_hang" => "Đang đóng hàng",
+                    "dang_giao" => "Đang giao hàng",
+                    "da_giao" => "Giao hàng thành công",
+                    _ => "Đã hủy"
+                };
+            }
+            <span class="status-badge @statusClass">
+                <i class="fa-solid fa-truck-fast"></i> @statusText
+            </span>
+        </div>
+
+        <div class="card-body p-4">
+            <h5 class="fw-bold mb-3 text-primary"><i class="fa-solid fa-user me-2"></i> Thông tin người nhận</h5>
+            <div class="row mb-4">
+                <div class="col-md-3 col-6">
+                    <span class="info-label">Tên người nhận</span>
+                    <div class="info-value">@Model.NguoiNhan</div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <span class="info-label">Số điện thoại</span>
+                    <div class="info-value">@Model.SoDienThoai</div>
+                </div>
+                <div class="col-md-3 col-12">
+                    <span class="info-label">Phương thức thanh toán</span>
+                    <div class="info-value">@(Model.PhuongThucThanhToan == "cod" ? "Thanh toán khi nhận hàng (COD)" : "Chuyển khoản ngân hàng")</div>
+                </div>
+                <div class="col-md-3 col-12">
+                    <span class="info-label">Ghi chú</span>
+                    <div class="info-value">@(string.IsNullOrEmpty(Model.GhiChu) ? "Không có" : Model.GhiChu)</div>
+                </div>
+            </div>
+            
+            <div class="mb-4">
+                <span class="info-label">Địa chỉ giao hàng</span>
+                <div class="info-value"><i class="fa-solid fa-location-dot text-danger me-1"></i> @Model.DiaChi</div>
+            </div>
+
+            <h5 class="fw-bold mb-3 mt-4 text-primary"><i class="fa-solid fa-box me-2"></i> Danh sách sản phẩm</h5>
+            <div class="table-responsive">
+                <table class="table product-table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Sản phẩm</th>
+                            <th class="text-center">Đơn giá</th>
+                            <th class="text-center">Số lượng</th>
+                            <th class="text-end">Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.ChiTiet)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="@(string.IsNullOrEmpty(item.Anh) ? "https://via.placeholder.com/60" : item.Anh)" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid #eee;">
+                                        <span class="fw-semibold text-dark">@item.TenSanPham</span>
+                                    </div>
+                                </td>
+                                <td class="text-center">@FormatGia(item.DonGia)đ</td>
+                                <td class="text-center">@item.SoLuong</td>
+                                <td class="text-end fw-bold text-danger">@FormatGia(item.ThanhTien)đ</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="row justify-content-end mt-2">
+                <div class="col-md-5 col-lg-4">
+                    <div class="total-box">
+                        <div class="total-row">
+                            <span>Tạm tính:</span>
+                            <span>@FormatGia(Model.TongTienSanPham)đ</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Phí vận chuyển:</span>
+                            <span>@FormatGia(Model.PhiVanChuyen)đ</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Tổng cộng:</span>
+                            <span>@FormatGia(Model.TongThanhToan)đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</main>

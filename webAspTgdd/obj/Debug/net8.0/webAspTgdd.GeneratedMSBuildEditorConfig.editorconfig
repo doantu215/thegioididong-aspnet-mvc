@@ -1,0 +1,159 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = webAspTgdd
+build_property.RootNamespace = webAspTgdd
+build_property.ProjectDir = /Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = /Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd
+build_property._RazorSourceGeneratorDebug = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/adminView/donhang/donHangAdmin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvYWRtaW5WaWV3L2RvbmhhbmcvZG9uSGFuZ0FkbWluLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/adminView/khachhang/khachHangAdmin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvYWRtaW5WaWV3L2toYWNoaGFuZy9raGFjaEhhbmdBZG1pbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/adminView/layout/footer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvYWRtaW5WaWV3L2xheW91dC9mb290ZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/adminView/layout/header.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvYWRtaW5WaWV3L2xheW91dC9oZWFkZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/adminView/layout/layoutadmin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvYWRtaW5WaWV3L2xheW91dC9sYXlvdXRhZG1pbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/adminView/layout/navbar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvYWRtaW5WaWV3L2xheW91dC9uYXZiYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/adminView/lienhe/chatAdmin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvYWRtaW5WaWV3L2xpZW5oZS9jaGF0QWRtaW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/adminView/lienhe/lienHeAdmin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvYWRtaW5WaWV3L2xpZW5oZS9saWVuSGVBZG1pbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/adminView/nhanvien/nhanVienAdmin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvYWRtaW5WaWV3L25oYW52aWVuL25oYW5WaWVuQWRtaW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/adminView/nhomsanpham/nhomSanPhamAdmin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvYWRtaW5WaWV3L25ob21zYW5waGFtL25ob21TYW5QaGFtQWRtaW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/adminView/sanpham/sanPhamAdmin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvYWRtaW5WaWV3L3NhbnBoYW0vc2FuUGhhbUFkbWluLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/adminView/taikhoan/DangNhapAdmin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvYWRtaW5WaWV3L3RhaWtob2FuL0RhbmdOaGFwQWRtaW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/adminView/taikhoan/taiKhoanAdmin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvYWRtaW5WaWV3L3RhaWtob2FuL3RhaUtob2FuQWRtaW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/adminView/thongke/thongKeAdmin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvYWRtaW5WaWV3L3Rob25na2UvdGhvbmdLZUFkbWluLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/adminView/tintuc/tinTucAdmin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvYWRtaW5WaWV3L3RpbnR1Yy90aW5UdWNBZG1pbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/adminView/trangChuAdmin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvYWRtaW5WaWV3L3RyYW5nQ2h1QWRtaW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/userView/chiTietSanPham.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvdXNlclZpZXcvY2hpVGlldFNhblBoYW0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/userView/donhang/chiTietDonHang.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvdXNlclZpZXcvZG9uaGFuZy9jaGlUaWV0RG9uSGFuZy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/userView/donhang/donHangUser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvdXNlclZpZXcvZG9uaGFuZy9kb25IYW5nVXNlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/userView/donhang/gioHangUser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvdXNlclZpZXcvZG9uaGFuZy9naW9IYW5nVXNlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/userView/donhang/thanhToanUser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvdXNlclZpZXcvZG9uaGFuZy90aGFuaFRvYW5Vc2VyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/userView/layout/footer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvdXNlclZpZXcvbGF5b3V0L2Zvb3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/userView/layout/head.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvdXNlclZpZXcvbGF5b3V0L2hlYWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/userView/layout/header.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvdXNlclZpZXcvbGF5b3V0L2hlYWRlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/userView/layout/layoutusser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvdXNlclZpZXcvbGF5b3V0L2xheW91dHVzc2VyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/userView/lienhe/chatUser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvdXNlclZpZXcvbGllbmhlL2NoYXRVc2VyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/userView/lienhe/lienHe.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvdXNlclZpZXcvbGllbmhlL2xpZW5IZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/userView/sanpham.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvdXNlclZpZXcvc2FucGhhbS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/userView/taikhoan/capNhapThongTinUser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvdXNlclZpZXcvdGFpa2hvYW4vY2FwTmhhcFRob25nVGluVXNlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/userView/taikhoan/dangky.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvdXNlclZpZXcvdGFpa2hvYW4vZGFuZ2t5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/userView/taikhoan/dangnhap.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvdXNlclZpZXcvdGFpa2hvYW4vZGFuZ25oYXAuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/userView/tintuc/chiTietTinTuc.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvdXNlclZpZXcvdGludHVjL2NoaVRpZXRUaW5UdWMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/userView/tintuc/tinTuc.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvdXNlclZpZXcvdGludHVjL3RpblR1Yy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/userView/trangChuUser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvdXNlclZpZXcvdHJhbmdDaHVVc2VyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 

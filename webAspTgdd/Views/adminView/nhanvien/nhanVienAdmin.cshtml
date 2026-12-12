@@ -1,0 +1,285 @@
+@model IEnumerable<webAspTgdd.Models.nhanvien.nhanVienModel>
+
+@{
+    ViewData["Title"] = "Quản lý nhân viên";
+    Layout = "~/Views/adminView/layout/layoutadmin.cshtml";
+    string tuKhoa = ViewBag.TuKhoa ?? "";
+}
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <h5 class="mb-0 fw-bold"><i class="bi bi-person-badge text-primary me-2"></i>Danh sách nhân viên</h5>
+        
+        <div class="d-flex gap-2">
+            <form method="get" action="/admin/nhanVien" class="d-flex gap-2" style="max-width: 350px;">
+                <input type="text" name="tuKhoa" value="@tuKhoa" class="form-control" 
+                       placeholder="Mã NV, Tên, SĐT..." autocomplete="off" />
+                <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i></button>
+                @if (!string.IsNullOrEmpty(tuKhoa))
+                {
+                    <a href="/admin/nhanVien" class="btn btn-secondary" title="Xóa bộ lọc"><i class="bi bi-x-lg"></i></a>
+                }
+            </form>
+            
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalThem">
+                <i class="bi bi-plus-circle me-1"></i> Thêm
+            </button>
+        </div>
+    </div>
+    
+    @if (!string.IsNullOrEmpty(tuKhoa))
+    {
+        <div class="alert alert-info m-3 py-2">
+            <i class="bi bi-info-circle me-1"></i> Đang tìm kiếm: <strong>@tuKhoa</strong>. Tìm thấy <strong>@(Model?.Count() ?? 0)</strong> nhân viên.
+        </div>
+    }
+
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle text-center mb-0" id="employeeTable">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Mã</th>
+                        <th>Ảnh</th>
+                        <th>Tên nhân viên</th>
+                        <th>Chức vụ</th>
+                        <th>Ca làm</th>
+                        <th>SĐT</th>
+                        <th>Giới tính</th>
+                        <th>Lương</th>
+                        <th>Chức năng</th>
+                    </tr>
+                </thead>
+                <tbody id="employeeTableBody">
+                    @if (Model == null || !Model.Any())
+                    {
+                        <tr>
+                            <td colspan="9" class="text-center py-5 text-muted">Không tìm thấy nhân viên nào phù hợp.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var nv in Model)
+                        {
+                            <tr class="employee-row">
+                                <td>@nv.MaNhanVien</td>
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(nv.Anh))
+                                    {
+                                        <img src="@nv.Anh" class="img-thumbnail" style="width:50px; height:50px; object-fit:contain;" />
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">Chưa có</span>
+                                    }
+                                </td>
+                                <td class="text-start fw-bold">@nv.TenNhanVien</td>
+                                <td>@nv.ChucVu</td>
+                                <td>
+                                    @if (nv.CaLam == "Sáng") { <span>Ca Sáng (07:00 - 12:00)</span> }
+                                    else if (nv.CaLam == "Chiều") { <span>Ca Chiều (13:00 - 17:30)</span> }
+                                    else if (nv.CaLam == "Tối") { <span>Ca Tối (18:00 - 23:00)</span> }
+                                    else { <span>@nv.CaLam</span> }
+                                </td>
+                                <td>@nv.SoDienThoai</td>
+                                <td>@(nv.GioiTinh ? "Nam" : "Nữ")</td>
+                                <td class="text-end text-danger fw-bold">@nv.Luong.ToString("N0")</td>
+                                <td>
+                                    <button type="button" class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#modalSua_@nv.MaNhanVien">
+                                        <i class="bi bi-pencil-square"></i> Sửa
+                                    </button>
+                                    <form action="/admin/nhanVien/Delete/@nv.MaNhanVien" method="post" class="d-inline" onsubmit="return confirm('Xóa?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i> Xóa</button>
+                                    </form>
+                                </td>
+                            </tr>
+
+                            <div class="modal fade" id="modalSua_@nv.MaNhanVien" tabindex="-1">
+                                <div class="modal-dialog modal-lg modal-dialog-centered">
+                                    <div class="modal-content">
+                                        <form method="post" action="/admin/nhanVien/Edit/@nv.MaNhanVien" enctype="multipart/form-data" class="form-sua">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="AnhCu" value="@nv.Anh" />
+                                            <div class="modal-header bg-warning">
+                                                <h5 class="modal-title">Sửa nhân viên</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <div class="row g-3">
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-bold">Tên nhân viên</label>
+                                                        <input name="TenNhanVien" value="@nv.TenNhanVien" class="form-control" required />
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-bold">Chức vụ</label>
+                                                        <input name="ChucVu" value="@nv.ChucVu" class="form-control" />
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-bold">Ca làm</label>
+                                                        <select name="CaLam" class="form-select">
+                                                            <option value="Sáng" selected="@(nv.CaLam == "Sáng")">Ca Sáng (07:00 - 12:00)</option>
+                                                            <option value="Chiều" selected="@(nv.CaLam == "Chiều")">Ca Chiều (13:00 - 17:30)</option>
+                                                            <option value="Tối" selected="@(nv.CaLam == "Tối")">Ca Tối (18:00 - 23:00)</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-bold">Giới tính</label>
+                                                        <select name="GioiTinh" class="form-select">
+                                                            <option value="true" selected="@nv.GioiTinh">Nam</option>
+                                                            <option value="false" selected="@(!nv.GioiTinh)">Nữ</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-bold">Số điện thoại</label>
+                                                        <input name="SoDienThoai" value="@nv.SoDienThoai" class="form-control" pattern="0[0-9]{9}" title="Số điện thoại phải gồm 10 số và bắt đầu bằng 0" maxlength="10" required />
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-bold">Email</label>
+                                                        <input name="Email" value="@nv.Email" type="email" class="form-control" />
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <label class="form-label fw-bold">Địa chỉ</label>
+                                                        <input name="DiaChi" value="@nv.DiaChi" class="form-control" />
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-bold">Ngày sinh</label>
+                                                        <input name="NgaySinh" value="@(nv.NgaySinh?.ToString("yyyy-MM-dd"))" type="date" class="form-control" />
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-bold">Lương</label>
+                                                        <input name="Luong" value="@nv.Luong.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)" type="number" class="form-control" step="any" />
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <label class="form-label fw-bold">Ảnh mới (Bỏ trống nếu giữ nguyên)</label>
+                                                        <input type="file" name="fileAnh" class="form-control" accept="image/*" />
+                                                        @if (!string.IsNullOrWhiteSpace(nv.Anh))
+                                                        {
+                                                            <img src="@nv.Anh" class="img-thumbnail mt-2" style="width:80px;height:80px;object-fit:contain;" />
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                                                <button type="submit" class="btn btn-warning">Cập nhật</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <div class="text-muted">Tổng số: <strong>@(Model?.Count() ?? 0)</strong> nhân viên</div>
+            <nav><ul class="pagination mb-0" id="pagination"></ul></nav>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalThem" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <form method="post" action="/admin/nhanVien/Create" enctype="multipart/form-data" id="formThem">
+                @Html.AntiForgeryToken()
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Thêm nhân viên</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Tên nhân viên</label>
+                            <input name="TenNhanVien" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Chức vụ</label>
+                            <input name="ChucVu" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Ca làm</label>
+                            <select name="CaLam" class="form-select">
+                                <option value="Sáng">Ca Sáng (07:00 - 12:00)</option>
+                                <option value="Chiều">Ca Chiều (13:00 - 17:30)</option>
+                                <option value="Tối">Ca Tối (18:00 - 23:00)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Giới tính</label>
+                            <select name="GioiTinh" class="form-select">
+                                <option value="true">Nam</option>
+                                <option value="false">Nữ</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Số điện thoại</label>
+                            <input name="SoDienThoai" class="form-control" pattern="0[0-9]{9}" title="Số điện thoại phải gồm 10 số và bắt đầu bằng 0" maxlength="10" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Email</label>
+                            <input name="Email" type="email" class="form-control" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Địa chỉ</label>
+                            <input name="DiaChi" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Ngày sinh</label>
+                            <input name="NgaySinh" type="date" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Lương</label>
+                            <input name="Luong" type="number" class="form-control" value="0" step="any" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Ảnh</label>
+                            <input type="file" name="fileAnh" class="form-control" accept="image/*" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const rowsPerPage = 10;
+            const tableBody = document.getElementById('employeeTableBody');
+            const rows = tableBody.querySelectorAll('.employee-row');
+            const pagination = document.getElementById('pagination');
+            const totalRows = rows.length;
+
+            if (totalRows > rowsPerPage) {
+                const totalPages = Math.ceil(totalRows / rowsPerPage);
+
+                function showPage(page) {
+                    rows.forEach(row => row.style.display = 'none');
+                    const start = (page - 1) * rowsPerPage;
+                    const end = start + rowsPerPage;
+                    for (let i = start; i < end && i < totalRows; i++) {
+                        rows[i].style.display = '';
+                    }
+
+                    pagination.innerHTML = '';
+                    for (let i = 1; i <= totalPages; i++) {
+                        let li = document.createElement('li');
+                        li.className = `page-item ${i === page ? 'active' : ''}`;
+                        li.innerHTML = `<a class="page-link" href="#">${i}</a>`;
+                        li.onclick = (e) => { e.preventDefault(); showPage(i); };
+                        pagination.appendChild(li);
+                    }
+                }
+                showPage(1);
+            }
+        });
+    </script>
+}
