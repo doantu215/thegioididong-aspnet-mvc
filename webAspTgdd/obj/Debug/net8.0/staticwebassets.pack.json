@@ -293,6 +293,10 @@
       "PackagePath": "staticwebassets/images/e27d519670a2427794433772c68ad2ea.mov"
     },
     {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/e64e7a0dcac849bca26b3d8070003189.png",
+      "PackagePath": "staticwebassets/images/e64e7a0dcac849bca26b3d8070003189.png"
+    },
+    {
       "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/ee3680a3b33948f0a00e2f1838f00d64.jpg",
       "PackagePath": "staticwebassets/images/ee3680a3b33948f0a00e2f1838f00d64.jpg"
     },
@@ -363,6 +367,10 @@
     {
       "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/user/chitietsanpham.js",
       "PackagePath": "staticwebassets/js/user/chitietsanpham.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/user/diachi.js",
+      "PackagePath": "staticwebassets/js/user/diachi.js"
     },
     {
       "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/user/donhang.js",

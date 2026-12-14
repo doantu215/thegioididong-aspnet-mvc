@@ -31,3 +31,4 @@
 /Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/obj/Debug/net8.0/webAspTgdd.pdb
 /Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/obj/Debug/net8.0/webAspTgdd.genruntimeconfig.cache
 /Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/obj/Debug/net8.0/ref/webAspTgdd.dll
+/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/obj/Debug/net8.0/webAspTgdd.sourcelink.json
