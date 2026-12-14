@@ -53,8 +53,8 @@ function registerVisibilityRefresh(callback) {
     });
 }
 
-function registerPollingRefresh(callback, intervalMs = 15000) {
-    const safeInterval = Math.max(intervalMs, 15000);
+function registerPollingRefresh(callback, intervalMs = 5000) {
+    const safeInterval = Math.max(intervalMs, 5000);
     let dangCapNhat = false;
     let timerId = null;
 

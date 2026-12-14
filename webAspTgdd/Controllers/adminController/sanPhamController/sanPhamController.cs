@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using webAspTgdd.Models.sanpham;
 using System;
@@ -13,11 +14,13 @@ namespace webAspTgdd.Controllers.adminController.sanPhamController
     {
         private readonly sanPhamDBHandle dbhandle;
         private readonly IWebHostEnvironment env;
+        private readonly IMemoryCache cache;
 
-        public sanPhamController(IConfiguration configuration, IWebHostEnvironment env)
+        public sanPhamController(IConfiguration configuration, IWebHostEnvironment env, IMemoryCache cache)
         {
             dbhandle = new sanPhamDBHandle(configuration);
             this.env = env;
+            this.cache = cache;
         }
 
         [HttpGet] 
@@ -56,6 +59,7 @@ namespace webAspTgdd.Controllers.adminController.sanPhamController
             model.Anh = LuuAnh(fileAnh);
             model.LaHot = (laHot == "true" || laHot == "true,false");
             dbhandle.AddSanPham(model);
+            cache.Remove("cache_danh_sach_san_pham");
             return RedirectToAction("Index");
         }
 
@@ -66,6 +70,7 @@ namespace webAspTgdd.Controllers.adminController.sanPhamController
             model.Anh = fileAnh != null && fileAnh.Length > 0 ? LuuAnh(fileAnh) : Request.Form["AnhCu"];
             model.LaHot = (laHot == "true" || laHot == "true,false");
             dbhandle.UpdateSanPham(model);
+            cache.Remove("cache_danh_sach_san_pham");
             return RedirectToAction("Index");
         }
 
@@ -73,6 +78,7 @@ namespace webAspTgdd.Controllers.adminController.sanPhamController
         public IActionResult Delete(int id)
         {
             dbhandle.DeleteSanPham(id);
+            cache.Remove("cache_danh_sach_san_pham");
             return RedirectToAction("Index");
         }
 
