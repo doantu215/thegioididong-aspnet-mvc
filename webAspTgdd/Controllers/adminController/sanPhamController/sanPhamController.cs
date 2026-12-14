@@ -27,10 +27,18 @@ namespace webAspTgdd.Controllers.adminController.sanPhamController
         public IActionResult Index(string? tuKhoa, int? maNhom)
         {
             ModelState.Clear();
-            var danhSachNhom = dbhandle.GetDanhSachNhom();
+            var danhSachNhom = cache.GetOrCreate("cache_danh_sach_nhom", entry =>
+            {
+                entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromSeconds(60);
+                return dbhandle.GetDanhSachNhom();
+            });
             ViewBag.DanhSachNhom = danhSachNhom;
 
-            var danhSachSanPham = dbhandle.GetSanPham();
+            var danhSachSanPham = cache.GetOrCreate("cache_danh_sach_san_pham", entry =>
+            {
+                entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromSeconds(30);
+                return dbhandle.GetSanPham();
+            }) ?? new System.Collections.Generic.List<sanPhamModel>();
 
             // Lọc theo tên sản phẩm
             if (!string.IsNullOrWhiteSpace(tuKhoa))
