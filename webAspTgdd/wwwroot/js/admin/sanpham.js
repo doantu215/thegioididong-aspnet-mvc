@@ -91,8 +91,7 @@ function initQuillEditors() {
                         }
                     }
 
-                    const modalInstance = bootstrap.Modal.getInstance(modalEl);
-                    if (modalInstance) modalInstance.hide();
+                    bootstrap.Modal.getOrCreateInstance(modalEl).hide();
                     if (fileInput) fileInput.value = '';
                 } else {
                     alert('Cập nhật thất bại!');
