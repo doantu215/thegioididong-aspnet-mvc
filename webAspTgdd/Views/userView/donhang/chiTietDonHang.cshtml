@@ -144,3 +144,22 @@
         </div>
     </div>
 </main>
+
+<script type="application/json" id="user-order-detail-data">
+    @Html.Raw(System.Text.Json.JsonSerializer.Serialize(new { Model.MaDonHang, Model.TrangThai }))
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        let currentOrderDetail = JSON.parse(document.getElementById('user-order-detail-data').textContent);
+
+        async function kiemTraTrangThaiDon() {
+            const dataMoi = await fetchJsonIfChanged('user-order-detail-data', currentOrderDetail);
+            if (!dataMoi) return;
+            currentOrderDetail = dataMoi;
+            location.reload();
+        }
+
+        registerVisibilityRefresh(kiemTraTrangThaiDon);
+        registerPollingRefresh(kiemTraTrangThaiDon, 2000, true);
+    });
+</script>
