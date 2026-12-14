@@ -78,7 +78,26 @@ namespace webAspTgdd.Controllers.adminController.sanPhamController
             model.Anh = fileAnh != null && fileAnh.Length > 0 ? LuuAnh(fileAnh) : null;
             model.LaHot = (laHot == "true" || laHot == "true,false");
             dbhandle.UpdateSanPham(model);
-            cache.Remove("cache_danh_sach_san_pham");
+
+            if (cache.TryGetValue("cache_danh_sach_san_pham", out System.Collections.Generic.List<sanPhamModel>? list) && list != null)
+            {
+                var item = list.FirstOrDefault(x => x.MaSanPham == id);
+                if (item != null)
+                {
+                    item.TenSanPham = model.TenSanPham;
+                    item.SoLuong = model.SoLuong;
+                    item.DonGia = model.DonGia;
+                    if (!string.IsNullOrEmpty(model.Anh)) item.Anh = model.Anh;
+                    item.MoTa = model.MoTa;
+                    item.LaHot = model.LaHot;
+                    item.MaNhom = model.MaNhom;
+                }
+            }
+            else
+            {
+                cache.Remove("cache_danh_sach_san_pham");
+            }
+
             return RedirectToAction("Index");
         }
 
@@ -86,7 +105,16 @@ namespace webAspTgdd.Controllers.adminController.sanPhamController
         public IActionResult Delete(int id)
         {
             dbhandle.DeleteSanPham(id);
-            cache.Remove("cache_danh_sach_san_pham");
+
+            if (cache.TryGetValue("cache_danh_sach_san_pham", out System.Collections.Generic.List<sanPhamModel>? list) && list != null)
+            {
+                list.RemoveAll(x => x.MaSanPham == id);
+            }
+            else
+            {
+                cache.Remove("cache_danh_sach_san_pham");
+            }
+
             return RedirectToAction("Index");
         }
 

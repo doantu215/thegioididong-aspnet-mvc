@@ -100,5 +100,5 @@ document.addEventListener('DOMContentLoaded', function () {
 
     registerVisibilityRefresh(kiemTraSanPhamMoi);
 
-    registerPollingRefresh(kiemTraSanPhamMoi, 3000);
+    registerPollingRefresh(kiemTraSanPhamMoi, 2000, true);
 });

@@ -108,6 +108,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Đăng ký sự kiện dùng hàm lõi từ common.js
     registerVisibilityRefresh(capNhatSanPham);
-    registerPollingRefresh(capNhatSanPham, 3000);
+    registerPollingRefresh(capNhatSanPham, 2000, true);
     
 });
