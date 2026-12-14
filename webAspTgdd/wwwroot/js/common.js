@@ -53,7 +53,8 @@ function registerVisibilityRefresh(callback) {
     });
 }
 
-function registerPollingRefresh(callback, intervalMs = 5000) {
+function registerPollingRefresh(callback, intervalMs = 15000) {
+    const safeInterval = Math.max(intervalMs, 15000);
     let dangCapNhat = false;
     let timerId = null;
 
@@ -66,10 +67,10 @@ function registerPollingRefresh(callback, intervalMs = 5000) {
                 dangCapNhat = false;
             }
         }
-        timerId = setTimeout(run, intervalMs);
+        timerId = setTimeout(run, safeInterval);
     }
 
-    timerId = setTimeout(run, intervalMs);
+    timerId = setTimeout(run, safeInterval);
     return () => clearTimeout(timerId);
 }
 

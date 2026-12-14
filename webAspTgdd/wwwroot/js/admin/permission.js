@@ -17,8 +17,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 console.error(error);
             }
         }
-        setTimeout(checkQuyen, 5000);
+        setTimeout(checkQuyen, 30000);
     }
 
-    setTimeout(checkQuyen, 5000);
+    setTimeout(checkQuyen, 30000);
 });
