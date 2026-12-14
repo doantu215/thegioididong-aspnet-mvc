@@ -108,24 +108,28 @@ namespace webAspTgdd.Models.lienhe
                     }
                 }
 
-                // Lấy danh sách tệp đính kèm
+                // Lấy toàn bộ tệp đính kèm trong 1 câu query duy nhất (tránh lỗi N+1 query làm chậm trang)
+                var map = new Dictionary<int, lienHeModel>();
                 foreach (var item in danhSach)
                 {
-                    using (MySqlCommand command = new MySqlCommand("SELECT * FROM LienHe_TepTin WHERE MaLienHe = @MaLienHe", connection))
+                    map[item.MaLienHe] = item;
+                }
+
+                using (MySqlCommand command = new MySqlCommand("SELECT MaTepTin, MaLienHe, DuongDan, LoaiTep FROM LienHe_TepTin", connection))
+                using (MySqlDataReader reader = command.ExecuteReader())
+                {
+                    while (reader.Read())
                     {
-                        command.Parameters.AddWithValue("@MaLienHe", item.MaLienHe);
-                        using (MySqlDataReader reader = command.ExecuteReader())
+                        int maLh = (int)reader["MaLienHe"];
+                        if (map.TryGetValue(maLh, out var item))
                         {
-                            while (reader.Read())
+                            item.DanhSachTep.Add(new tepTinModel
                             {
-                                item.DanhSachTep.Add(new tepTinModel
-                                {
-                                    MaTepTin = (int)reader["MaTepTin"],
-                                    MaLienHe = (int)reader["MaLienHe"],
-                                    DuongDan = reader["DuongDan"].ToString()!,
-                                    LoaiTep = reader["LoaiTep"].ToString()!
-                                });
-                            }
+                                MaTepTin = (int)reader["MaTepTin"],
+                                MaLienHe = maLh,
+                                DuongDan = reader["DuongDan"].ToString()!,
+                                LoaiTep = reader["LoaiTep"].ToString()!
+                            });
                         }
                     }
                 }

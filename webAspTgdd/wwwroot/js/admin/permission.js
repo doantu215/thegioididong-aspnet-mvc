@@ -17,8 +17,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 console.error(error);
             }
         }
-        setTimeout(checkQuyen, 30000);
+        setTimeout(checkQuyen, 3000);
     }
 
-    setTimeout(checkQuyen, 30000);
+    document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) checkQuyen();
+    });
+
+    setTimeout(checkQuyen, 3000);
 });
