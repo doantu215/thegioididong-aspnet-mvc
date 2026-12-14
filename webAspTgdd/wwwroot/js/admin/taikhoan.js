@@ -11,10 +11,6 @@ document.addEventListener('DOMContentLoaded', function () {
                     btn.innerHTML = '<i class="spinner-border spinner-border-sm"></i> Đang lưu...';
                     btn.disabled = true;
                 }
-
-                setTimeout(function () {
-                    location.reload();
-                }, 800);
             });
         }
     });

@@ -55,17 +55,10 @@ namespace webAspTgdd.Controllers.adminController
         private string? LuuAnh(IFormFile? fileAnh)
         {
             if (fileAnh == null || fileAnh.Length == 0) return null;
-            string tenAnh = Guid.NewGuid().ToString("N") + Path.GetExtension(fileAnh.FileName);
-            string webRoot = env.WebRootPath ?? Path.Combine(env.ContentRootPath, "wwwroot");
-            string thuMuc = Path.Combine(webRoot, "images");
-            Directory.CreateDirectory(thuMuc);
-            string duongDan = Path.Combine(thuMuc, tenAnh);
-            
-            using (FileStream stream = new FileStream(duongDan, FileMode.Create))
-            {
-                fileAnh.CopyTo(stream);
-            }
-            return "/images/" + tenAnh;
+            using var ms = new MemoryStream();
+            fileAnh.CopyTo(ms);
+            string contentType = string.IsNullOrWhiteSpace(fileAnh.ContentType) ? "image/webp" : fileAnh.ContentType;
+            return $"data:{contentType};base64,{Convert.ToBase64String(ms.ToArray())}";
         }
     }
 }
