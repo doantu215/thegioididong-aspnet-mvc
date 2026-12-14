@@ -62,6 +62,12 @@ function initQuillEditors() {
                     body: formData
                 });
 
+                const contentType = res.headers.get('content-type') || '';
+                if (!contentType.includes('application/json')) {
+                    location.reload();
+                    return;
+                }
+
                 const json = await res.json();
                 if (json.success) {
                     const id = form.getAttribute('action').split('/').pop();
@@ -77,7 +83,7 @@ function initQuillEditors() {
                         if (nhomSel && tds[3]) tds[3].textContent = nhomSel.selectedOptions[0]?.textContent || '';
                         if (tds[4]) tds[4].textContent = formData.get('SoLuong') || '0';
                         if (tds[5]) tds[5].textContent = Number(formData.get('DonGia') || 0).toLocaleString('en-US');
-                        const isHot = form.querySelector('input[name="laHot"]')?.checked;
+                        const isHot = form.querySelector('input[name="LaHot"]')?.checked;
                         if (tds[6]) {
                             tds[6].innerHTML = isHot
                                 ? '<span class="badge bg-danger">Hot</span>'
