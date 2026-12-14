@@ -67,7 +67,7 @@ namespace webAspTgdd.Controllers.adminController.sanPhamController
         public IActionResult Edit(int id, sanPhamModel model, IFormFile? fileAnh, string? laHot)
         {
             model.MaSanPham = id;
-            model.Anh = fileAnh != null && fileAnh.Length > 0 ? LuuAnh(fileAnh) : Request.Form["AnhCu"];
+            model.Anh = fileAnh != null && fileAnh.Length > 0 ? LuuAnh(fileAnh) : null;
             model.LaHot = (laHot == "true" || laHot == "true,false");
             dbhandle.UpdateSanPham(model);
             cache.Remove("cache_danh_sach_san_pham");
