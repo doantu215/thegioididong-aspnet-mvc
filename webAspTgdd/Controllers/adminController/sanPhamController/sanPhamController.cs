@@ -98,6 +98,11 @@ namespace webAspTgdd.Controllers.adminController.sanPhamController
                 cache.Remove("cache_danh_sach_san_pham");
             }
 
+            if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+            {
+                return Json(new { success = true, anh = model.Anh });
+            }
+
             return RedirectToAction("Index");
         }
 

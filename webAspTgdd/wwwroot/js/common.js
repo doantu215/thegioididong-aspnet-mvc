@@ -94,8 +94,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     document.querySelectorAll('form').forEach(form => {
-        // Bỏ qua các form AJAX (như chatForm) để tránh gửi trùng 2 lần
-        if (form.id === 'chatForm' || !form.getAttribute('action')) return;
+        // Bỏ qua các form AJAX (như chatForm, form-sua) để tránh gửi trùng 2 lần
+        if (form.id === 'chatForm' || form.classList.contains('form-sua') || !form.getAttribute('action')) return;
 
         let ready = false;
         form.addEventListener('submit', async function (e) {
