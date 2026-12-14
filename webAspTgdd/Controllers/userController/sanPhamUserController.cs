@@ -1,4 +1,7 @@
+using System;
+using System.Collections.Generic;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using webAspTgdd.Models.sanpham;
 using webAspTgdd.Models.nhomsanpham;
@@ -10,17 +13,25 @@ namespace webAspTgdd.Controllers.userController
     {
         private readonly sanPhamDBHandle dbSanPham;
         private readonly nhomSanPhamDBHandle dbNhom;
+        private readonly IMemoryCache cache;
 
-        public sanPhamUserController(IConfiguration configuration)
+        public sanPhamUserController(IConfiguration configuration, IMemoryCache cache)
         {
             dbSanPham = new sanPhamDBHandle(configuration);
             dbNhom = new nhomSanPhamDBHandle(configuration);
+            this.cache = cache;
         }
 
         [HttpGet]
         public IActionResult Index(int? nhomId, string? tuKhoa)
         {
-            var query = dbSanPham.GetSanPham().AsQueryable();
+            var danhSachSp = cache.GetOrCreate("cache_danh_sach_san_pham", entry =>
+            {
+                entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromSeconds(30);
+                return dbSanPham.GetSanPham();
+            }) ?? new List<sanPhamModel>();
+
+            var query = danhSachSp.AsQueryable();
 
             if (nhomId.HasValue && nhomId.Value > 0)
                 query = query.Where(sp => sp.MaNhom == nhomId.Value);
@@ -30,7 +41,11 @@ namespace webAspTgdd.Controllers.userController
 
             var products = query.OrderByDescending(sp => sp.MaSanPham).ToList();
 
-            ViewBag.DanhSachNhom = dbNhom.GetNhomSanPham();
+            ViewBag.DanhSachNhom = cache.GetOrCreate("cache_danh_sach_nhom", entry =>
+            {
+                entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromSeconds(60);
+                return dbNhom.GetNhomSanPham();
+            });
             ViewBag.MaNhomHienTai = nhomId ?? 0;
             ViewBag.TuKhoa = tuKhoa ?? "";
 
