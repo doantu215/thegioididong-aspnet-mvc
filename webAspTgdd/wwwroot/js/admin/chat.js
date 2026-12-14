@@ -27,7 +27,11 @@ if (form) {
         formData.append('maUser', maUser);
         formData.append('noiDung', noiDung);
         if (fileInput.files.length > 0) {
-            formData.append('fileDinhKem', fileInput.files[0]);
+            let f = fileInput.files[0];
+            if (f.type.startsWith('image/') && typeof nenAnh === 'function') {
+                f = await nenAnh(f);
+            }
+            formData.append('fileDinhKem', f);
         }
 
         try {
@@ -63,5 +67,5 @@ async function kiemTraChatMoi() {
 
 document.addEventListener('DOMContentLoaded', function () {
     registerVisibilityRefresh(kiemTraChatMoi);
-    registerPollingRefresh(kiemTraChatMoi, 3000);
+    registerPollingRefresh(kiemTraChatMoi, 2000, true);
 });

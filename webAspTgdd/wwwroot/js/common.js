@@ -53,8 +53,8 @@ function registerVisibilityRefresh(callback) {
     });
 }
 
-function registerPollingRefresh(callback, intervalMs = 5000) {
-    const safeInterval = Math.max(intervalMs, 5000);
+function registerPollingRefresh(callback, intervalMs = 5000, allowFast = false) {
+    const safeInterval = allowFast ? intervalMs : Math.max(intervalMs, 5000);
     let dangCapNhat = false;
     let timerId = null;
 
@@ -93,6 +93,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     document.querySelectorAll('form').forEach(form => {
+        // Bỏ qua các form AJAX (như chatForm) để tránh gửi trùng 2 lần
+        if (form.id === 'chatForm' || !form.getAttribute('action')) return;
+
         let ready = false;
         form.addEventListener('submit', async function (e) {
             if (ready) return;
