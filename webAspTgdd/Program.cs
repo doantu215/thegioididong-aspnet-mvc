@@ -57,7 +57,16 @@ app.UseStaticFiles(new StaticFileOptions
 {
     OnPrepareResponse = ctx =>
     {
-        ctx.Context.Response.Headers.Append("Cache-Control", "public,max-age=604800");
+        var path = ctx.Context.Request.Path.Value ?? "";
+        if (path.StartsWith("/images/", StringComparison.OrdinalIgnoreCase) ||
+            path.StartsWith("/lib/", StringComparison.OrdinalIgnoreCase))
+        {
+            ctx.Context.Response.Headers.Append("Cache-Control", "public,max-age=604800");
+        }
+        else
+        {
+            ctx.Context.Response.Headers.Append("Cache-Control", "no-cache");
+        }
     }
 });
 app.UseRouting();
