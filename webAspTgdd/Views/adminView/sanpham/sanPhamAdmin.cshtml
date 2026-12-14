@@ -254,7 +254,8 @@
     {
         sp.MaSanPham,
         sp.TenSanPham,
-        sp.Anh,
+        AnhLen = sp.Anh?.Length ?? 0,
+        AnhHash = sp.Anh?.GetHashCode() ?? 0,
         sp.DonGia,
         sp.TenNhom,
         sp.LaHot,
