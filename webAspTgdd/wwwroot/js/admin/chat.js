@@ -39,10 +39,27 @@ if (form) {
             const data = await res.json();
 
             if (data.success) {
+                const hadFile = fileInput.files.length > 0;
+                const sentText = noiDung.trim();
                 document.getElementById('noiDung').value = '';
                 fileInput.value = '';
                 document.getElementById('fileName').innerText = '';
-                location.reload();
+                btnSend.innerHTML = originalText;
+                btnSend.disabled = false;
+
+                if (!hadFile && sentText && chatBox) {
+                    const now = new Date();
+                    const timeStr = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+                    const div = document.createElement('div');
+                    div.className = 'd-flex justify-content-end mb-3';
+                    div.innerHTML = `<div class="bg-primary text-white p-3 rounded-3 shadow-sm" style="max-width:75%;"><div>${sentText.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div><div class="text-end opacity-75 mt-1" style="font-size:11px;">${timeStr}</div></div>`;
+                    chatBox.appendChild(div);
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                    const dataMoi = await fetchJsonIfChanged('admin-chat-data', adminChatData);
+                    if (dataMoi) adminChatData = dataMoi;
+                } else {
+                    location.reload();
+                }
             } else {
                 alert('Có lỗi xảy ra!');
                 btnSend.innerHTML = originalText;

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
@@ -36,12 +37,23 @@ namespace webAspTgdd.Controllers.userController
             return View("trangChuUser");
         }
 
-        // API cho phần Polling
+        // API cho phần Polling (bỏ MoTa để giảm 70-80% dung lượng JSON)
         [HttpGet]
         [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         public IActionResult DanhSachSanPham()
         {
-            return Json(LayDanhSachSanPhamCache());
+            var list = LayDanhSachSanPhamCache().Select(sp => new
+            {
+                sp.MaSanPham,
+                sp.TenSanPham,
+                sp.SoLuong,
+                sp.DonGia,
+                sp.Anh,
+                sp.LaHot,
+                sp.MaNhom,
+                sp.TenNhom
+            });
+            return Json(list);
         }
     }
 }

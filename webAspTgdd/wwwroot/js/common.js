@@ -90,6 +90,7 @@ async function nenAnh(file) {
 document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('img:not([loading])').forEach(img => {
         img.loading = 'lazy';
+        img.decoding = 'async';
     });
 
     document.querySelectorAll('form').forEach(form => {
