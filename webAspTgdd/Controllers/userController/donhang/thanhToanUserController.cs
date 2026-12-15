@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
@@ -17,12 +18,14 @@ namespace webAspTgdd.Controllers.userController
         private readonly sanPhamDBHandle db;
         private readonly donHangDBHandle dbDonHang;
         private readonly taiKhoanUserDBHandle dbUser;
+        private readonly IMemoryCache cache;
 
-        public thanhToanUserController(IConfiguration configuration)
+        public thanhToanUserController(IConfiguration configuration, IMemoryCache cache)
         {
             db = new sanPhamDBHandle(configuration);
             dbDonHang = new donHangDBHandle(configuration);
             dbUser = new taiKhoanUserDBHandle(configuration);
+            this.cache = cache;
         }
 
         [HttpGet]
@@ -179,6 +182,10 @@ namespace webAspTgdd.Controllers.userController
             donHang.TongThanhToan = donHang.TongTienSanPham + donHang.PhiVanChuyen;
 
             int maDonHang = dbDonHang.TaoDonHang(donHang);
+            if (maDonHang > 0)
+            {
+                cache.Remove("cache_danh_sach_san_pham");
+            }
 
             if (maDonHang == 0)
             {
