@@ -24,7 +24,7 @@ namespace webAspTgdd.Controllers.userController
         {
             return cache.GetOrCreate(CacheKeySanPham, entry =>
             {
-                entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromSeconds(30);
+                entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5);
                 return dbSanPham.GetSanPham();
             }) ?? new List<sanPhamModel>();
         }

@@ -36,7 +36,7 @@ namespace webAspTgdd.Controllers.adminController.sanPhamController
 
             var danhSachSanPham = cache.GetOrCreate("cache_danh_sach_san_pham", entry =>
             {
-                entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromSeconds(30);
+                entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5);
                 return dbhandle.GetSanPham();
             }) ?? new System.Collections.Generic.List<sanPhamModel>();
 
