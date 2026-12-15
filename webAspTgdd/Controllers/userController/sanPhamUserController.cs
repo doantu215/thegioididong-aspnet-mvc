@@ -23,7 +23,7 @@ namespace webAspTgdd.Controllers.userController
         }
 
         [HttpGet]
-        public IActionResult Index(int? nhomId, string? tuKhoa)
+        public IActionResult Index(int? nhomId, string? tuKhoa, decimal? giaTu, decimal? giaDen)
         {
             var danhSachSp = cache.GetOrCreate("cache_danh_sach_san_pham", entry =>
             {
@@ -39,6 +39,12 @@ namespace webAspTgdd.Controllers.userController
             if (!string.IsNullOrWhiteSpace(tuKhoa))
                 query = query.Where(sp => sp.TenSanPham.ToLower().Contains(tuKhoa.Trim().ToLower()));
 
+            if (giaTu.HasValue)
+                query = query.Where(sp => sp.DonGia >= giaTu.Value);
+
+            if (giaDen.HasValue)
+                query = query.Where(sp => sp.DonGia <= giaDen.Value);
+
             var products = query.OrderByDescending(sp => sp.MaSanPham).ToList();
 
             ViewBag.DanhSachNhom = cache.GetOrCreate("cache_danh_sach_nhom", entry =>
@@ -48,6 +54,8 @@ namespace webAspTgdd.Controllers.userController
             });
             ViewBag.MaNhomHienTai = nhomId ?? 0;
             ViewBag.TuKhoa = tuKhoa ?? "";
+            ViewBag.GiaTu = giaTu;
+            ViewBag.GiaDen = giaDen;
 
             return View("sanPham", products);
         }

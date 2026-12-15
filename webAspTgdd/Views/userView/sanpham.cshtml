@@ -59,7 +59,7 @@ Func<decimal, string> FormatGia = (gia) => gia.ToString("N0").Replace(",", ".");
                 <div class="filter-box">
                     <form method="get" action="/san-pham">
                         <div class="row g-3 align-items-end">
-                            <div class="col-md-4">
+                            <div class="col-md-6">
                                 <label class="form-label fw-semibold small">Nhóm sản phẩm</label>
                                 <select name="nhomId" class="form-select">
                                     <option value="">Tất cả nhóm</option>
@@ -69,13 +69,21 @@ Func<decimal, string> FormatGia = (gia) => gia.ToString("N0").Replace(",", ".");
                                     }
                                 </select>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-6">
                                 <label class="form-label fw-semibold small">Tìm theo tên</label>
                                 <input type="text" name="tuKhoa" class="form-control" placeholder="Nhập tên sản phẩm..." value="@tuKhoa">
                             </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold small">Giá từ (VNĐ)</label>
+                                <input type="number" name="giaTu" class="form-control" min="0" step="1000" placeholder="VD: 1000000" value="@ViewBag.GiaTu">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold small">Đến giá (VNĐ)</label>
+                                <input type="number" name="giaDen" class="form-control" min="0" step="1000" placeholder="VD: 20000000" value="@ViewBag.GiaDen">
+                            </div>
                             <div class="col-md-4 d-flex gap-2">
-                                <button type="submit" class="btn-filter flex-grow-1"><i class="fa-solid fa-magnifying-glass me-1"></i> Lọc</button>
-                                <a href="/san-pham" class="btn-reset"><i class="fa-solid fa-rotate me-1"></i> Reset</a>
+                                <button type="submit" class="btn-filter flex-grow-1 text-nowrap"><i class="fa-solid fa-magnifying-glass me-1"></i> Lọc</button>
+                                <a href="/san-pham" class="btn-reset text-nowrap"><i class="fa-solid fa-rotate me-1"></i> Reset</a>
                             </div>
                         </div>
                     </form>

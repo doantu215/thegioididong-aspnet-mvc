@@ -109,6 +109,10 @@
       "PackagePath": "staticwebassets/images/54e7f846559742babf2d0a236a82c19a.webp"
     },
     {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/5b358e2e8677488a8a3ca9c0f59cdb14.webp",
+      "PackagePath": "staticwebassets/images/5b358e2e8677488a8a3ca9c0f59cdb14.webp"
+    },
+    {
       "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/images/5bacd1d3c92d4a639a7ecbd2951aaba9.mov",
       "PackagePath": "staticwebassets/images/5bacd1d3c92d4a639a7ecbd2951aaba9.mov"
     },
@@ -359,6 +363,10 @@
     {
       "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/site.js",
       "PackagePath": "staticwebassets/js/site.js"
+    },
+    {
+      "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/user/aichat.js",
+      "PackagePath": "staticwebassets/js/user/aichat.js"
     },
     {
       "Id": "/Users/mrtu/RiderProjects/webAspTgdd/webAspTgdd/wwwroot/js/user/chat.js",
