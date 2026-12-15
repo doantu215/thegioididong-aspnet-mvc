@@ -97,6 +97,11 @@ async function kiemTraSanPhamMoiAdmin() {
         if (tds[2]) tds[2].textContent = sp.TenSanPham || '';
         if (tds[3]) tds[3].textContent = sp.TenNhom || '';
         if (tds[4]) tds[4].textContent = sp.SoLuong ?? 0;
+        const modalSua = document.getElementById(`modalSua_${sp.MaSanPham}`);
+        if (modalSua) {
+            const slInput = modalSua.querySelector('input[name="SoLuong"]');
+            if (slInput) slInput.value = sp.SoLuong ?? 0;
+        }
         if (tds[5]) tds[5].textContent = Number(sp.DonGia || 0).toLocaleString('en-US');
         if (tds[6]) {
             tds[6].innerHTML = sp.LaHot

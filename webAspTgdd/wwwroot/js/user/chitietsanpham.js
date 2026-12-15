@@ -203,11 +203,42 @@ async function addToCart(productId) {
 
 function buyNow(productId) {
     const qtyInput = document.getElementById('qty');
-    const qty = parseInt(qtyInput.value) || 1;
+    const maxStock = parseInt(qtyInput?.max) || (productDetail?.sanPham?.SoLuong ?? 0);
+    const qty = parseInt(qtyInput?.value) || 0;
+
+    if (maxStock <= 0) {
+        alert('Sản phẩm đã hết hàng!');
+        return;
+    }
+    if (qty < 1) {
+        alert('Vui lòng nhập số lượng tối thiểu là 1!');
+        if (qtyInput) qtyInput.value = 1;
+        return;
+    }
+    if (qty > maxStock) {
+        alert(`Số lượng bạn nhập (${qty}) vượt quá tồn kho! Hiện chỉ còn ${maxStock} sản phẩm.`);
+        if (qtyInput) qtyInput.value = maxStock;
+        return;
+    }
+
     window.location.href = `/thanh-toan?buyNow=true&maSanPham=${productId}&soLuong=${qty}`;
 }
 
 document.addEventListener('DOMContentLoaded', function () {
+    const qtyInput = document.getElementById('qty');
+    if (qtyInput) {
+        qtyInput.addEventListener('change', function () {
+            const maxStock = parseInt(qtyInput.max) || (productDetail?.sanPham?.SoLuong ?? 0);
+            const val = parseInt(qtyInput.value) || 0;
+            if (maxStock > 0 && val > maxStock) {
+                alert(`Số lượng vượt quá tồn kho! Hiện chỉ còn ${maxStock} sản phẩm.`);
+                qtyInput.value = maxStock;
+            } else if (val < 1) {
+                qtyInput.value = 1;
+            }
+        });
+    }
+
     registerVisibilityRefresh(capNhatChiTietSanPham);
     registerPollingRefresh(capNhatChiTietSanPham, 3000);
 });
