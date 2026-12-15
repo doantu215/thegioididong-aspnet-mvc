@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
     async function checkQuyen() {
-        if (!document.hidden) {
+        if (!document.hidden && !(typeof window.isUserIdle === 'function' && window.isUserIdle())) {
             try {
                 const response = await fetch('/admin/taiKhoanAdmin/CheckQuyen?t=' + Date.now(), {
                     cache: 'no-store'

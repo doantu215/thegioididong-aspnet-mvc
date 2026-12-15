@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("webAspTgdd")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+943ad9a81e4e821fb3f80c4ce160b169ba46ab9c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+efb95a48b9e7fb18f7a43aa227919577bc4f61dc")]
 [assembly: System.Reflection.AssemblyProductAttribute("webAspTgdd")]
 [assembly: System.Reflection.AssemblyTitleAttribute("webAspTgdd")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

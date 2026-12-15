@@ -53,13 +53,24 @@ function registerVisibilityRefresh(callback) {
     });
 }
 
+let _lastUserActivity = Date.now();
+const _IDLE_LIMIT_MS = 15 * 60 * 1000; // 15 phút không thao tác -> tự ngủ polling
+
+['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart'].forEach(evt => {
+    window.addEventListener(evt, () => { _lastUserActivity = Date.now(); }, { passive: true });
+});
+
+window.isUserIdle = function () {
+    return (Date.now() - _lastUserActivity) > _IDLE_LIMIT_MS;
+};
+
 function registerPollingRefresh(callback, intervalMs = 3000, allowFast = false) {
     const safeInterval = allowFast ? intervalMs : Math.max(intervalMs, 2000);
     let dangCapNhat = false;
     let timerId = null;
 
     async function run() {
-        if (!document.hidden && !dangCapNhat && !document.querySelector('.modal.show')) {
+        if (!document.hidden && !window.isUserIdle() && !dangCapNhat && !document.querySelector('.modal.show')) {
             dangCapNhat = true;
             try {
                 await callback();
