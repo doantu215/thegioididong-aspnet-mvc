@@ -5,4 +5,6 @@ https://thegioididong-aspnet-mvc.onrender.com
 CIapiXGR1a_DZmV49ELZOK3facBpHvjH
 
 
+Pooling=false
+
 Server=jlsttebs.public.db.raffusercloud.com;Port=20220;Database=defaultdb;User ID=raffadmin;Password=CIapiXGR1a_DZmV49ELZOK3facBpHvjH;SslMode=Required;MaximumPoolSize=10;
