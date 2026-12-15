@@ -65,7 +65,7 @@ window.isUserIdle = function () {
 };
 
 function registerPollingRefresh(callback, intervalMs = 6000, allowFast = false) {
-    const safeInterval = allowFast ? Math.max(intervalMs, 3000) : Math.max(intervalMs, 6000);
+    const safeInterval = allowFast ? Math.max(intervalMs, 2000) : Math.max(intervalMs, 6000);
     let dangCapNhat = false;
     let timerId = null;
 
