@@ -87,13 +87,13 @@ function registerPollingRefresh(callback, intervalMs = 6000, allowFast = false) 
 
 async function nenAnh(file) {
     const bitmap = await createImageBitmap(file);
-    const scale = Math.min(1, 200 / Math.max(bitmap.width, bitmap.height));
+    const scale = Math.min(1, 160 / Math.max(bitmap.width, bitmap.height));
     const canvas = document.createElement('canvas');
     canvas.width = Math.max(1, Math.round(bitmap.width * scale));
     canvas.height = Math.max(1, Math.round(bitmap.height * scale));
     canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
     bitmap.close();
-    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', 0.25));
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', 0.2));
     if (!blob || blob.size >= file.size) return file;
     return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.webp', { type: 'image/webp' });
 }
