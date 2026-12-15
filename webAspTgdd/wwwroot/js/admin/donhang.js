@@ -132,13 +132,23 @@ function xuatHoaDonPdf() {
     const tongCong = document.getElementById('modalTongCong')?.textContent || '0đ';
 
     const rowsHtml = Array.from(document.querySelectorAll('#modalDanhSachSP tr')).map((tr, idx) => {
+        const imgSrc = tr.querySelector('img')?.src || '';
         const ten = tr.querySelector('.fw-semibold')?.textContent || '';
         const gia = tr.querySelector('.text-muted.small')?.textContent || '';
         const sl = tr.children[1]?.textContent?.trim() || '';
         const tt = tr.children[2]?.textContent?.trim() || '';
+        const imgHtml = imgSrc ? `<img src="${imgSrc}" style="width:42px;height:42px;object-fit:contain;border-radius:4px;border:1px solid #eee;flex-shrink:0;" />` : '';
         return `<tr>
             <td style="text-align:center;">${idx + 1}</td>
-            <td>${ten}<div style="font-size:12px;color:#666;">Đơn giá: ${gia}</div></td>
+            <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                    ${imgHtml}
+                    <div>
+                        <div style="font-weight:600;">${ten}</div>
+                        <div style="font-size:12px;color:#666;">Đơn giá: ${gia}</div>
+                    </div>
+                </div>
+            </td>
             <td style="text-align:center;">${sl}</td>
             <td style="text-align:right;font-weight:600;">${tt}</td>
         </tr>`;
@@ -160,7 +170,7 @@ function xuatHoaDonPdf() {
     .info { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 18px; font-size: 14px; line-height: 1.6; }
     .info div { flex: 1; }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
-    th, td { border: 1px solid #dee2e6; padding: 10px; }
+    th, td { border: 1px solid #dee2e6; padding: 10px; vertical-align: middle; }
     th { background: #f1f3f5; }
     .summary { width: 320px; margin-left: auto; margin-top: 16px; font-size: 14px; }
     .summary .row { display: flex; justify-content: space-between; padding: 5px 0; }
@@ -190,7 +200,6 @@ function xuatHoaDonPdf() {
         </div>
         <div>
             <div><strong>Phương thức TT:</strong> ${pttt}</div>
-            <div><strong>Trạng thái:</strong> ${trangThai}</div>
         </div>
     </div>
     <table>
