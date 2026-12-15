@@ -7,4 +7,13 @@ CIapiXGR1a_DZmV49ELZOK3facBpHvjH
 
 Pooling=false
 
-Server=jlsttebs.public.db.raffusercloud.com;Port=20220;Database=defaultdb;User ID=raffadmin;Password=CIapiXGR1a_DZmV49ELZOK3facBpHvjH;SslMode=Required;MaximumPoolSize=10;
+Server=jlsttebs.public.db.raffusercloud.com;Port=20220;Database=defaultdb;User ID=raffadmin;Password=CIapiXGR1a_DZmV
+49ELZOK3facBpHvjH;SslMode=Required;MaximumPoolSize=10;
+
+
+ConnectionStrings__KetNoiSQL
+
+Server=gateway01.ap-southeast-1.prod.aws.tidbcloud.com;Port=4000;Database=asptgdd;User=YkwpXQU
+1B1dSfya.root;Password=uAG7h9k09ZYOf4Qd;SslMode=Required;
+
+./Dockerfile

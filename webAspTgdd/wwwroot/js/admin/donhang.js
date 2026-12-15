@@ -117,3 +117,101 @@ document.addEventListener('DOMContentLoaded', function () {
     registerVisibilityRefresh(kiemTraDonHangMoiAdmin);
     registerPollingRefresh(kiemTraDonHangMoiAdmin, 3000);
 });
+
+function xuatHoaDonPdf() {
+    const maDon = document.getElementById('modalMaDon')?.textContent || '';
+    const nguoiNhan = document.getElementById('modalNguoiNhan')?.textContent || '';
+    const sdt = document.getElementById('modalSDT')?.textContent || '';
+    const diaChi = document.getElementById('modalDiaChi')?.textContent || '';
+    const ghiChu = document.getElementById('modalGhiChu')?.textContent || 'Không có';
+    const pttt = document.getElementById('modalPTTT')?.textContent || '';
+    const ngayDat = document.getElementById('modalNgayDat')?.textContent || '';
+    const trangThai = document.getElementById('modalTrangThai')?.textContent || '';
+    const tamTinh = document.getElementById('modalTamTinh')?.textContent || '0đ';
+    const phiShip = document.getElementById('modalPhiShip')?.textContent || '0đ';
+    const tongCong = document.getElementById('modalTongCong')?.textContent || '0đ';
+
+    const rowsHtml = Array.from(document.querySelectorAll('#modalDanhSachSP tr')).map((tr, idx) => {
+        const ten = tr.querySelector('.fw-semibold')?.textContent || '';
+        const gia = tr.querySelector('.text-muted.small')?.textContent || '';
+        const sl = tr.children[1]?.textContent?.trim() || '';
+        const tt = tr.children[2]?.textContent?.trim() || '';
+        return `<tr>
+            <td style="text-align:center;">${idx + 1}</td>
+            <td>${ten}<div style="font-size:12px;color:#666;">Đơn giá: ${gia}</div></td>
+            <td style="text-align:center;">${sl}</td>
+            <td style="text-align:right;font-weight:600;">${tt}</td>
+        </tr>`;
+    }).join('');
+
+    const w = window.open('', '_blank', 'width=850,height=700');
+    if (!w) { alert('Vui lòng cho phép mở cửa sổ bật lên (pop-up) để xuất PDF!'); return; }
+
+    w.document.write(`<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Hóa đơn ${maDon} - TechStore</title>
+<style>
+    body { font-family: Arial, sans-serif; color: #222; padding: 28px; max-width: 780px; margin: 0 auto; }
+    .header { display: flex; justify-content: space-between; border-bottom: 2px solid #0d6efd; padding-bottom: 12px; margin-bottom: 18px; }
+    .brand { font-size: 22px; font-weight: 700; color: #0d6efd; }
+    .title { text-align: center; font-size: 20px; font-weight: 700; margin: 14px 0 18px; text-transform: uppercase; }
+    .info { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 18px; font-size: 14px; line-height: 1.6; }
+    .info div { flex: 1; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    th, td { border: 1px solid #dee2e6; padding: 10px; }
+    th { background: #f1f3f5; }
+    .summary { width: 320px; margin-left: auto; margin-top: 16px; font-size: 14px; }
+    .summary .row { display: flex; justify-content: space-between; padding: 5px 0; }
+    .summary .total { border-top: 2px solid #222; margin-top: 6px; padding-top: 8px; font-size: 17px; font-weight: 700; color: #dc3545; }
+    .footer { margin-top: 36px; text-align: center; font-size: 13px; color: #666; }
+    @media print { body { padding: 0; } }
+</style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <div class="brand">TechStore - TGDD</div>
+            <div style="font-size:13px;color:#555;">Hệ thống bán lẻ thiết bị công nghệ</div>
+        </div>
+        <div style="text-align:right;font-size:13px;">
+            <div><strong>Mã đơn:</strong> ${maDon}</div>
+            <div><strong>Ngày đặt:</strong> ${ngayDat}</div>
+        </div>
+    </div>
+    <div class="title">HÓA ĐƠN BÁN HÀNG</div>
+    <div class="info">
+        <div>
+            <div><strong>Người nhận:</strong> ${nguoiNhan}</div>
+            <div><strong>Điện thoại:</strong> ${sdt}</div>
+            <div><strong>Địa chỉ:</strong> ${diaChi}</div>
+            <div><strong>Ghi chú:</strong> ${ghiChu}</div>
+        </div>
+        <div>
+            <div><strong>Phương thức TT:</strong> ${pttt}</div>
+            <div><strong>Trạng thái:</strong> ${trangThai}</div>
+        </div>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th style="width:45px;">STT</th>
+                <th>Sản phẩm</th>
+                <th style="width:70px;">SL</th>
+                <th style="width:140px;text-align:right;">Thành tiền</th>
+            </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+    </table>
+    <div class="summary">
+        <div class="row"><span>Tạm tính:</span><span>${tamTinh}</span></div>
+        <div class="row"><span>Phí vận chuyển:</span><span>${phiShip}</span></div>
+        <div class="row total"><span>Tổng cộng:</span><span>${tongCong}</span></div>
+    </div>
+    <div class="footer">Cảm ơn quý khách đã mua hàng tại TechStore!</div>
+    <script>window.onload = function () { window.print(); };<\/script>
+</body>
+</html>`);
+    w.document.close();
+}
