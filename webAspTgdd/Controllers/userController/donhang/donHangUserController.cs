@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using webAspTgdd.Models.donhang;
 
@@ -7,10 +8,12 @@ namespace webAspTgdd.Controllers.userController
     public class donHangUserController : Controller
     {
         private readonly donHangDBHandle dbDonHang;
+        private readonly IMemoryCache cache;
 
-        public donHangUserController(IConfiguration configuration)
+        public donHangUserController(IConfiguration configuration, IMemoryCache cache)
         {
             dbDonHang = new donHangDBHandle(configuration);
+            this.cache = cache;
         }
 
         [HttpGet]
@@ -32,6 +35,10 @@ namespace webAspTgdd.Controllers.userController
                 return Json(new { success = false });
 
             bool ketQua = dbDonHang.HuyDonHang(id, maUser.Value);
+            if (ketQua)
+            {
+                cache.Remove("cache_danh_sach_san_pham");
+            }
             
             return Json(new { success = ketQua });
         }

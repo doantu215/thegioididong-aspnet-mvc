@@ -1,11 +1,9 @@
 let danhSachLienHe = JSON.parse(document.getElementById('admin-contact-data').textContent);
 
 async function kiemTraLienHeMoi() {
-    const dataMoi = await fetchJsonIfChanged('admin-contact-data', danhSachLienHe);
+    const dataMoi = await smoothSwapIfChanged('admin-contact-data', danhSachLienHe, 'table tbody');
     if (!dataMoi) return;
-
     danhSachLienHe = dataMoi;
-    location.reload();
 }
 
 async function capNhatTrangThai(maLienHe, trangThaiMoi) {

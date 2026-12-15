@@ -37,6 +37,37 @@ async function fetchJsonIfChanged(dataElementId, currentData) {
     }
 }
 
+async function smoothSwapIfChanged(dataElementId, currentData, selector) {
+    try {
+        const url = window.location.pathname + window.location.search;
+        const response = await fetch(url, {
+            method: 'GET',
+            cache: 'no-store',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        });
+        if (!response.ok) return null;
+
+        const html = await response.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const dataEl = doc.getElementById(dataElementId);
+        if (!dataEl) return null;
+
+        const newData = JSON.parse(dataEl.textContent);
+        if (JSON.stringify(newData) === JSON.stringify(currentData)) return null;
+
+        const target = document.querySelector(selector);
+        const source = doc.querySelector(selector);
+        if (target && source) {
+            target.innerHTML = source.innerHTML;
+            return newData;
+        }
+        return null;
+    } catch (error) {
+        console.error('Lỗi cập nhật mượt:', error);
+        return null;
+    }
+}
+
 function registerVisibilityRefresh(callback) {
     let dangCapNhat = false;
 

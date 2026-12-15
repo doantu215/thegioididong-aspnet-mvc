@@ -153,10 +153,9 @@
         let currentOrderDetail = JSON.parse(document.getElementById('user-order-detail-data').textContent);
 
         async function kiemTraTrangThaiDon() {
-            const dataMoi = await fetchJsonIfChanged('user-order-detail-data', currentOrderDetail);
+            const dataMoi = await smoothSwapIfChanged('user-order-detail-data', currentOrderDetail, 'main');
             if (!dataMoi) return;
             currentOrderDetail = dataMoi;
-            location.reload();
         }
 
         registerVisibilityRefresh(kiemTraTrangThaiDon);

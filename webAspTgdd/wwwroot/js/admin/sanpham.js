@@ -75,8 +75,35 @@ async function kiemTraSanPhamMoiAdmin() {
     const dataMoi = await fetchJsonIfChanged('admin-product-data', danhSachSanPhamAdmin);
     if (!dataMoi) return;
 
+    const oldMap = new Map(danhSachSanPhamAdmin.map(x => [x.MaSanPham, x]));
+    const sameIds = dataMoi.length === danhSachSanPhamAdmin.length &&
+        dataMoi.every(x => oldMap.has(x.MaSanPham) &&
+            oldMap.get(x.MaSanPham).AnhLen === x.AnhLen &&
+            oldMap.get(x.MaSanPham).AnhHash === x.AnhHash);
+
     danhSachSanPhamAdmin = dataMoi;
-    location.reload();
+
+    if (!sameIds) {
+        location.reload();
+        return;
+    }
+
+    // Cập nhật trực tiếp các ô trên bảng mà không reload xoay trang
+    dataMoi.forEach(sp => {
+        const triggerBtn = document.querySelector(`button[data-bs-target="#modalSua_${sp.MaSanPham}"]`);
+        const tr = triggerBtn ? triggerBtn.closest('tr') : null;
+        if (!tr) return;
+        const tds = tr.querySelectorAll('td');
+        if (tds[2]) tds[2].textContent = sp.TenSanPham || '';
+        if (tds[3]) tds[3].textContent = sp.TenNhom || '';
+        if (tds[4]) tds[4].textContent = sp.SoLuong ?? 0;
+        if (tds[5]) tds[5].textContent = Number(sp.DonGia || 0).toLocaleString('en-US');
+        if (tds[6]) {
+            tds[6].innerHTML = sp.LaHot
+                ? '<span class="badge bg-danger">Hot</span>'
+                : '<span class="badge bg-secondary">Thường</span>';
+        }
+    });
 }
 
 document.addEventListener('DOMContentLoaded', function () {

@@ -1,11 +1,9 @@
 let danhSachDonHangAdmin = JSON.parse(document.getElementById('admin-order-data').textContent);
 
 async function kiemTraDonHangMoiAdmin() {
-    const dataMoi = await fetchJsonIfChanged('admin-order-data', danhSachDonHangAdmin);
+    const dataMoi = await smoothSwapIfChanged('admin-order-data', danhSachDonHangAdmin, 'table tbody');
     if (!dataMoi) return;
-
     danhSachDonHangAdmin = dataMoi;
-    location.reload();
 }
 
 async function xemChiTiet(maDonHang) {

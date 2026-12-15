@@ -75,11 +75,27 @@ if (form) {
 }
 
 async function kiemTraChatMoi() {
-    const dataMoi = await fetchJsonIfChanged('admin-chat-data', adminChatData);
-    if (!dataMoi) return;
+    try {
+        const res = await fetch(window.location.pathname + window.location.search, {
+            method: 'GET',
+            cache: 'no-store',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        });
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const dataEl = doc.getElementById('admin-chat-data');
+        if (!dataEl) return;
+        const dataMoi = JSON.parse(dataEl.textContent);
+        if (JSON.stringify(dataMoi) === JSON.stringify(adminChatData)) return;
 
-    adminChatData = dataMoi;
-    location.reload();
+        adminChatData = dataMoi;
+        const newChatBox = doc.getElementById('chatBox');
+        if (newChatBox && chatBox) {
+            chatBox.innerHTML = newChatBox.innerHTML;
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    } catch {}
 }
 
 document.addEventListener('DOMContentLoaded', function () {

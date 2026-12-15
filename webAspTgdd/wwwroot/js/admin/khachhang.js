@@ -112,11 +112,9 @@ async function xemChiTietDon(maDonHang) {
 }
 
 async function kiemTraKhachHangMoi() {
-    const dataMoi = await fetchJsonIfChanged('admin-customer-data', danhSachKhachHang);
+    const dataMoi = await smoothSwapIfChanged('admin-customer-data', danhSachKhachHang, 'table tbody');
     if (!dataMoi) return;
-
     danhSachKhachHang = dataMoi;
-    location.reload();
 }
 
 document.addEventListener('DOMContentLoaded', function () {
