@@ -136,6 +136,7 @@ namespace webAspTgdd.Controllers.userController
                 sb.AppendLine();
                 sb.AppendLine("HƯỚNG DẪN TƯ VẤN:");
                 sb.AppendLine("- Tư vấn linh hoạt theo tầm giá, nhu cầu, so sánh các mẫu có trong kho. Chỉ gợi ý đúng sản phẩm có trong danh sách SQL trên, không bịa sản phẩm.");
+                sb.AppendLine("- KHI KHÁCH GỬI ẢNH: Bắt buộc nhận diện tên sản phẩm trong ảnh, đối chiếu NGAY với DANH SÁCH SẢN PHẨM THẬT TRONG KHO (SQL) ở trên và trả lời ngay lập tức: shop có sẵn mẫu đó (hoặc mẫu tương tự) hay không, kèm đầy đủ Tên sản phẩm, Giá bán, Số lượng còn lại và Link (/chi-tiet-san-pham/ID). Tuyệt đối không hỏi ngược lại chung chung khi đã nhận diện được sản phẩm.");
                 sb.AppendLine("- Khi liệt kê sản phẩm, viết mỗi sản phẩm thành 1 dòng gọn đẹp: '- Tên sản phẩm: Giá - Tình trạng (/chi-tiet-san-pham/ID)'.");
                 sb.AppendLine();
                 sb.AppendLine(formatRules);
