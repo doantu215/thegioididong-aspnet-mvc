@@ -64,8 +64,8 @@ window.isUserIdle = function () {
     return (Date.now() - _lastUserActivity) > _IDLE_LIMIT_MS;
 };
 
-function registerPollingRefresh(callback, intervalMs = 3000, allowFast = false) {
-    const safeInterval = allowFast ? intervalMs : Math.max(intervalMs, 2000);
+function registerPollingRefresh(callback, intervalMs = 6000, allowFast = false) {
+    const safeInterval = allowFast ? Math.max(intervalMs, 3000) : Math.max(intervalMs, 6000);
     let dangCapNhat = false;
     let timerId = null;
 
