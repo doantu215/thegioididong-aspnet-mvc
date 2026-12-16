@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using webAspTgdd.Models.nhomsanpham;
 
@@ -7,10 +8,12 @@ namespace webAspTgdd.Controllers.adminController.nhomSanPhamController
     public class nhomSanPhamController : Controller
     {
         private readonly nhomSanPhamDBHandle dbhandle;
+        private readonly IMemoryCache cache;
 
-        public nhomSanPhamController(IConfiguration configuration)
+        public nhomSanPhamController(IConfiguration configuration, IMemoryCache cache)
         {
             dbhandle = new nhomSanPhamDBHandle(configuration);
+            this.cache = cache;
         }
 
         public IActionResult Index()
@@ -31,6 +34,7 @@ namespace webAspTgdd.Controllers.adminController.nhomSanPhamController
             if (ModelState.IsValid)
             {
                 dbhandle.AddNhom(model);
+                cache.Remove("cache_danh_sach_nhom");
                 return RedirectToAction("Index");
             }
             return View("nhomSanPhamAdmin", model);
@@ -51,6 +55,8 @@ namespace webAspTgdd.Controllers.adminController.nhomSanPhamController
             {
                 model.MaNhom = id;
                 dbhandle.UpdateNhom(model);
+                cache.Remove("cache_danh_sach_nhom");
+                cache.Remove("cache_danh_sach_san_pham");
                 return RedirectToAction("Index");
             }
             return View("nhomSanPhamAdmin", model);
@@ -60,6 +66,8 @@ namespace webAspTgdd.Controllers.adminController.nhomSanPhamController
         public IActionResult Delete(int id)
         {
             dbhandle.DeleteNhom(id);
+            cache.Remove("cache_danh_sach_nhom");
+            cache.Remove("cache_danh_sach_san_pham");
             return RedirectToAction("Index");
         }
     }
